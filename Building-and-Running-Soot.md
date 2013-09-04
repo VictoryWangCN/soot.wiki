@@ -18,7 +18,7 @@ Within Eclipse Select:
 Step1:  Select, Help ->  Software Updates (install new software) -> Find and Install 
 Step2:  Select, Search for new features to install -> Next ->  New Remote Site 
 Step3:  Give the update site a name and use the below site link for the URL:  
-               http://www.sable.mcgill.ca/soot/eclipse/updates/
+        [eclipse plug-in](http://www.sable.mcgill.ca/soot/eclipse/updates/)       
         and please do not forget the trailing slash. 
 Step4:  Select: OK -> Finish 
 Step5:  Expand the list in the select features to install box. Check: Soot - Eclipse Plug-
@@ -30,10 +30,11 @@ Select the Soot plug-in form the list. If eclipse complains that it cannot find 
 
 **3. Working with Soot-eclipse Plug-in:**
 Setting up a project so that Soot can work with it, an eclipse project should have a structure as shown on the right, where source files reside in source folders like “src” and class files go into a dedicated “bin” folder. Soot will automatically regard the project’s source path and class paths.
+
 ![Fig1](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image.png)
 
 * Transforming files between different (intermediate) representations:
-The eclipse plug-in makes it easy to convert Java source files or bytecode files into the ‘Jimple’ or ‘Grimp’ intermediate representations, and even to convert back from those representations into source code or bytecode. Simply right-click on the '.java' files and then select the appropriate option for intermediate representation of your choice as shown in the figure.
+The eclipse plug-in makes it easy to convert java source files or bytecode files into the ‘Jimple’ or ‘Grimp’ intermediate representations, and even to convert back from those representations into source code or bytecode. Simply right-click on the '.java' files and then select the appropriate option for intermediate representation of your choice as shown in the figure.
 
 
 SootOutput
