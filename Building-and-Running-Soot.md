@@ -3,11 +3,12 @@ Soot is a Java byte code analysis and transformation framework. It provides a Ja
 
 **1. Soot using Eclipse Plug-in:**
 User’s always want simple interfaces and development platform for their development work. The Soot-Eclipse Plug-in integrates Soot(a Java optimization framework) with Eclipse, allowing the user’s to:
-	* optimize class files automatically and use more advanced optimization options
-	* Import class files and decompile them using the Dava decompiler
-	* Use a Jimple editor with syntax highlighting
-	* View attribute information at source and IR levels
-	* Develop analyses with an interactive control flow graph
+
+* optimize class files automatically and use more advanced optimization options
+* Import class files and decompile them using the Dava decompiler
+* Use a Jimple editor with syntax highlighting
+* View attribute information at source and IR levels
+* Develop analyses with an interactive control flow graph
 This plug-in works with the Eclipse official release 3.3 (tested on 3.3.2) and should run in any of the later releases.
 
 **2. Step by Step Instructions for Integrating Soot with Eclipse:**
