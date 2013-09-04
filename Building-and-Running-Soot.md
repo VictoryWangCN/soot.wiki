@@ -38,14 +38,16 @@ The eclipse plug-in makes it easy to convert java source files or bytecode files
 
 ![Fig 2](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_3.png)
 
-SootOutput
+* SootOutput:
 Soot places the generated files into a folder “sootOutput” in the current directory. It also shows its progress in a console view. 
 
-Displaying the results of a data-flow analysis
+![Fig 3](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_5.png)
+
+* Displaying the results of a data-flow analysis:
 Soot can display the results of a data-flow analysis using three different kinds of tags:
-	String Tag : Shows a string when you hover over the tag with your mouse
-	Color Tag: Highlights the tagged Stmt or Value with a color
-	Link Tag:  Lets you jump from the tagged Stmt or Value to the line of another Stmt by clicking  on the source Stmt or Value
+        * String Tag : Shows a string when you hover over the tag with your mouse
+	* Color Tag: Highlights the tagged Stmt or Value with a color
+	* Link Tag:  Lets you jump from the tagged Stmt or Value to the line of another Stmt by clicking  on the source Stmt or Value
 Soot displays these tags right in line with the generated code and with the source code. For instance right-click the Testclass and select Process Source File –> Run Soot…. Now select Output Options and select Jimple. Under Phase Options/Jimple Annotation Pack activate the Reaching Defs Tagger and click Run. If you now re-open Testclass.java then you should see something like shown on the right-hand side. If you like, you can add all kinds of tags in your own analysis. You can add tags to anything that implements the Host interface.
 
 Extending Soot (by Example)
