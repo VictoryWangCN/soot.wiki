@@ -79,7 +79,7 @@ Step2: Go to import project and select your '.project' file and click OK.
 Step3: Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea'.
 Note: Because we are keeping the project files in '.idea' dir, all of them will be ignored with ".idea" line in .gitignore
 
-![Fig 10](​ Untitled drawing - https://docs.google.com/drawings/d/1vtyVmt1SQO1aduL9k6-e4tBv0S2QIL-NqfAQ-DYp_mc/edit?usp=sharing)
+![Fig 10](https://docs.google.com/file/d/0B0NqrkJVAvW4YXpYalByWjV5NFE/edit?usp=sharing)
 Step4: Uncheck all projects except Soot. The unchecked projects are related to eclipse plug-in.
                    Note: Build path will be broken. Java SDK probably won't be recognized and some jars          
                     might be missing.
