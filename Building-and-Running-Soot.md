@@ -45,43 +45,41 @@ Soot places the generated files into a folder “sootOutput” in the current di
 
 * Displaying the results of a data-flow analysis:
 Soot can display the results of a data-flow analysis using three different kinds of tags:
-        * String Tag : Shows a string when you hover over the tag with your mouse
-	* Color Tag: Highlights the tagged Stmt or Value with a color
-	* Link Tag:  Lets you jump from the tagged Stmt or Value to the line of another Stmt by clicking  on the source Stmt or Value
-Soot displays these tags right in line with the generated code and with the source code. For instance right-click the Testclass and select Process Source File –> Run Soot…. Now select Output Options and select Jimple. Under Phase Options/Jimple Annotation Pack activate the Reaching Defs Tagger and click Run. If you now re-open Testclass.java then you should see something like shown on the right-hand side. If you like, you can add all kinds of tags in your own analysis. You can add tags to anything that implements the Host interface.
+        _String Tag _: Shows a string when you hover over the tag with your mouse
+	_Colour Tag_: Highlights the tagged Stmt or Value with a colour
+	_Link Tag_: Lets you jump from the tagged Stmt or Value to the line of another Stmt by clicking  on the source Stmt or Value
+Soot displays these tags right in line with the generated code and with the source code. For instance right-click the _Testclass_ and select Process Source File –> Run Soot…. Now select Output Options and select _Jimple_. Under Phase Options/Jimple Annotation Pack activate the Reaching Defs Tagger and click Run. If you now reopen Testclass.java then you should see something like as shown in figure. If you like, you can add all kinds of tags in your own analysis. You can add tags to anything that implements the [HOST](http://www.sable.mcgill.ca/soot/doc/soot/tagkit/Host.html) interface.
 
-Extending Soot (by Example)
-Extending Soot is easy and by using the plug-in we even provide concrete examples within Eclipse. Click File -> New -> Example and select one of the examples, e.g. A simple BodyTransformer. 
+![Fig 4](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_6.png)
 
-Soot will create a new Java project to host the example. Enter all 
+* Extending Soot (by Example):
+Extending Soot is easy and by using the plug-in we even provide concrete examples within Eclipse. Click File -> New -> Example and select one of the examples, e.g. A simple BodyTransformer.
 
-
-
-
-necessary information for the project.
+![Fig 5](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image8.png) 
+Soot will create a new Java project to host the example. Enter all necessary information for the project.
 Eclipse will then automatically show the example file.
- 
+
+![Fig 6](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image9.png)
 Note that the file accesses types like PackManager which are part of the Soot library. How does the project get access to that library? The Soot plug-in automatically provides the build path variable SOOTCLASSES that points to soot’s library. For example projects, this variable is added automatically. If you want to extend Soot without using an example project you can just add the variable by yourself. (Right-click on your project and select BuildPath)
+
+![Fig 7](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image22.png)
 Assume now that we want to apply our new BodyTransformer to the Testclass class, as before. Again, right-click on Testclass.java and select, as before:
 Soot -> Process Source File -> Run Soot
-Only this time select the Soot Main Class tab and set the values as shown in the Figure. This advises the plug-in to start Soot by calling My Main in project MyBodyTranformer. The console view will now show that the customized BodyTransformer executed.
- 
 
-
-iv.	Developing with Soot in Eclipse
-Create Projects, Import Sources, Recognize Sources, Setup Libraries, Building, Running
-Step 1: Checking out Soot from SVN
-Start Eclipse -> Select File -> Import  Checkout Projects from SVN -> Click Next -> Select Create a new Repository Location -> Click Next -> Enter https://svn.sable.mcgill.ca/soot/soot/trunk/   -> Select the root directory and hit Finish.
-You should now have a project containing Soot, but it will still have build errors. This is because Soot depends on other JAR files that you still need to check out.
-Step 2: Checking out Soot's dependencies
-Select File -- Import -- Checkout Projects from SVN -> Click Next -> Select Create a new Repository Location -> Click Next -> Enter https://svn.sable.mcgill.ca/abc/trunk/aop/libs/  -> Select the root directory and hit Finish
-You should now have a new project "libs" that contains a bunch of JAR files. The Soot project should now build. To run Soot, simply right-click the class soot. Main and select Run As -> Java Application. You may also want to look at the build.xml file to see how Soot is built outside of eclipse.
-v.	Building Soot with IntelliJ IDEA   (Contributed by Konrad Jamrozik)
-Step1: Download IntelliJ IDEA from http://www.jetbrains.com/idea/download/
-Step2: Go to import project and select your .project file and click OK.
-Step3: Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea
-Note: Because we are keeping the project files in .idea dir, all of them will be ignored     with ".idea" line in .gitignore
+![Fig 8](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image14.png)
+Only this time select the SootMain Class tab and set the values as shown in the Figure. This advises the plug-in to start Soot by calling MyMain in project MyBodyTranformer. The console view will now show that the customized BodyTransformer executed.
  
+![Fig 9](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image15.png)
+
+**4. Developing with Soot in Eclipse**
+
+**5. Building Soot with IntelliJ IDEA**   (Contributed by Konrad Jamrozik)
+Step1: Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
+Step2: Go to import project and select your '.project' file and click OK.
+Step3: Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea'.
+Note: Because we are keeping the project files in '.idea' dir, all of them will be ignored with ".idea" line in .gitignore
+ 
+![Fig 8](Building%20SOOT.docx)
       Step4: Uncheck all projects except Soot. The unchecked projects are related to eclipse plug-in.
                    Note: Build path will be broken. Java SDK probably won't be recognized and some jars          
                     might be missing.
