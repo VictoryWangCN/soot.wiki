@@ -1,4 +1,5 @@
 # **How to Build and Run Soot**
+
 Soot is a Java byte code analysis and transformation framework. It provides a Java API for building intermediate representations (IRs), analyses and transformations; also it supports class file annotation. Recently it has been extended to further support the analysis and transformation of Dalvik/Android bytecode.
 
 **1. Soot using Eclipse Plug-in:**
@@ -9,20 +10,27 @@ User’s always want simple interfaces and development platform for their develo
 * Use a Jimple editor with syntax highlighting
 * View attribute information at source and IR levels
 * Develop analyses with an interactive control flow graph
+
 This plug-in works with the Eclipse official release 3.3 (tested on 3.3.2) and should run in any of the later releases.
 
 **2. Step by Step Instructions for Integrating Soot with Eclipse:**
 To Integrate Soot with eclipse follow the simple steps given below,
 
 Within Eclipse Select:
+
 Step1:  Select, Help ->  Software Updates (install new software) -> Find and Install 
+
 Step2:  Select, Search for new features to install -> Next ->  New Remote Site 
+
 Step3:  Give the update site a name and use the below site link for the URL:  
         http://www.sable.mcgill.ca/soot/eclipse/updates/       
         and please do not forget the trailing slash. 
+
 Step4:  Select: OK -> Finish 
+
 Step5:  Expand the list in the select features to install box. Check: Soot - Eclipse Plug-
-        in -> Next and accept the license agreement and press: Next -> Finish installing the plug-in          
+        in -> Next and accept the license agreement and press: Next -> Finish installing the plug-in         
+ 
 At this time the jars will download. You may be asked to accept the unsigned jars. Press: Install and the plug-in will be installed and you will be asked to restart Eclipse. Press: Yes as this is usually necessary.
 
 **NOTE:**
@@ -73,41 +81,13 @@ Only this time select the SootMain Class tab and set the values as shown in the 
 
 **4. Developing with Soot in Eclipse**
 
-**5. Building Soot with IntelliJ IDEA**   (Contributed by Konrad Jamrozik)
-Step1: Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
-Step2: Go to import project and select your '.project' file and click OK.
-Step3: Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea'.
-Note: Because we are keeping the project files in '.idea' dir, all of them will be ignored with ".idea" line in .gitignore
-
-![Fig 10](http://3.bp.blogspot.com/-H8lF-N3FVnk/UiczHRGe8oI/AAAAAAAAAUM/lYHUJBcSiD4/s1600/aa.bmp)
-Step4: Uncheck all projects except Soot. The unchecked projects are related to eclipse plug-in.             
-Note: Build path will be broken. Java SDK probably won't be recognized and some jars          
-      might be missing.
-Step5: Change the module's dependencies storage format to IntelliJ IDEA, so you won't modify the .classpath file.You can easily fix the SDK by resetting it. So for this
-Step6: Go to view and open module settings and Dependencies tab and select your Java version.
-
-![Fig 11](http://2.bp.blogspot.com/-PHGO5sCZwAw/UiczNTaLeCI/AAAAAAAAAUU/qGoGnX0Ldoo/s1600/ADDDASDAD.jpg)
-                     
-Step7: Download the missing jars: 
-       heros.jar and jasminclasses.jar,  which are available from                  
-       http://vandyk.st.informatik.tu-darmstadt.de/abc/           
-       ant.jar is available e.g. at 
-       http://mvnrepository.com/artifact/org.apache.ant/ant/1.9.2
-
-Now Put these files in ./libs_intellij so they are picked up by .gitignore. The final dependencies should resemble
- 
-![Fig 12]( http://4.bp.blogspot.com/-TMP61InWt5Y/UiczdtJkDFI/AAAAAAAAAUc/OEzmpZx5swM/s1600/12.png )           
-Step8: Now create Run configuration by going to Run -> edit configuration
-
-![Fig 13](http://3.bp.blogspot.com/-Hp-1KtAUEho/Uiczg-4umyI/AAAAAAAAAUk/Rp6Alh50Aok/s1600/123.png )           
-You have successfully import and Build soot. You can run and observe now.
         
-vi.	Soot Projects And Source Control
+**5. 	Soot Projects And Source Control
 
 
 
 **7. Testing Soot **  
-           We test Soot nightly, by building and running a few tools that use Soot internally:
+     We test Soot nightly, by building and running a few tools that use Soot internally:
 •	Clara is a special-purpose analysis tool built on top of the AspectBench Compiler
 •	The AspectBench Compiler is an open AspectJ compiler that uses Soot internally for weaving
 Running Self Tests:
