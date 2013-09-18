@@ -23,9 +23,11 @@ Step7: Download the missing jars:
        heros.jar and jasminclasses.jar,  which are available from                  
        http://vandyk.st.informatik.tu-darmstadt.de/abc/           
        ant.jar is available e.g. at 
-       http://mvnrepository.com/artifact/org.apache.ant/ant/1.9.2
+       http://mvnrepository.com/artifact/org.apache.ant/ant/1.9.2  
+       java_cup.jar can be found in Sable/jasmin repo at
+       https://github.com/Sable/jasmin/tree/master/libs
 
-Now Put these files in ./libs_intellij so they are picked up by .gitignore. The final dependencies should resemble
+Now Put these files in ./libs_intellij so they are picked up by .gitignore. The final dependencies should resemble (java_cup.jar is not on the screenshot, but it should be)
  
 ![Fig 12]( http://4.bp.blogspot.com/-TMP61InWt5Y/UiczdtJkDFI/AAAAAAAAAUc/OEzmpZx5swM/s1600/12.png )     
       
