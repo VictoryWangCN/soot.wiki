@@ -1,4 +1,5 @@
-Building Soot with IntelliJ IDEA**   (Contributed by Konrad Jamrozik ([GitHub](https://github.com/KJamrozik)))
+**Building Soot with IntelliJ IDEA**
+(Contributed by Konrad Jamrozik ([GitHub](https://github.com/KJamrozik)))
 
 **Step 1**  
 Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
