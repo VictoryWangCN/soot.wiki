@@ -39,4 +39,4 @@ Create Run configuration by going to Run -> edit configuration
 
 ![Fig 13](http://3.bp.blogspot.com/-Hp-1KtAUEho/Uiczg-4umyI/AAAAAAAAAUk/Rp6Alh50Aok/s1600/123.png )           
 
-Congratulations! You have successfully imported & built soot with IntelliJ IDEA.
+Congratulations! You have successfully imported & built Soot with IntelliJ IDEA.
