@@ -5,19 +5,17 @@ The first step is to download .jar file. You can always download the latest rele
 * jasminclasses-x.y.z.jar (the bytecode assembler that Soot uses to create .class files)
 * polyglotclasses-a.b.c.jar (the compiler front-end that Soot uses to parse .java files)
 
-To download these files please click on the link below:
+To download these files please click on the link below:  
   http://www.sable.mcgill.ca/soot/soot_download.html
 
-For the really brave among you, Ondrej Lhotak provides a nightly build that is directly drawn from our Subversion repository. Usually the latest nightly build is the most stable version of Soot because tend to test code before we commit it. However, this may not always be true. For nightly build downloads please follow the link below:
-
+For the really brave among you, Ondrej Lhotak provides a nightly build that is directly drawn from our Subversion repository. Usually the latest nightly build is the most stable version of Soot because tend to test code before we commit it. However, this may not always be true. For nightly build downloads please follow the link below:  
 http://vandyk.st.informatik.tu-darmstadt.de/abc/
 
 We download these three files and now we are ready to give Soot a try:
 
 **Using Soot as Command Line**
 
-**1. Processing single files**
-
+**1. Processing single files**  
 Soot in general processes a bunch of classes. These classes can come in one of three formats:
 * Java source code, i.e. .java files,
 * Java bytecode, i.e. .class files, and
@@ -25,15 +23,14 @@ Soot in general processes a bunch of classes. These classes can come in one of t
 
 In case you don’t know yet, Jimple is Soot’s primary intermediate representation, a three-address code that is basically a sort of simplified version of Java that only requires around 15 different kinds of statements. You can instruct Soot to convert .java or .class files to .jimple files or the other way around. You can even generate .jimple file from .java, and modify the .jimple with a normal text editor and then convert your .jimple file to .class, virtually hand-optimizing your program. So it means you can simplify your task by Soot easily.
 
-For brevity, in the following, we will abbreviate the classpath… as, 
+For brevity, in the following, we will abbreviate the classpath…   
 sootclasses-2.3.0.jar:jasminclasses-2.3.0.jar:polyglotclasses-1.3.5.jar
 
 The principle way to have Soot process two classes A and B is just to add them to the command line, which makes them “application classes”:
 
 Error: Here an important detail is missing: Soot has its own classpath! So we have to define the class path.
 
-**2. Soot’s classpath**
-
+**2. Soot’s classpath**  
 Soot has it’s own classpath and will load files only from JAR files or directories on that path. By default, this path is empty and therefore in the above example Soot does not “see” the classes A and B although they exist. So let’s just add the current directory “.”:
 
 What’s wrong now? Apparently Soot was able to find A and B (at least it doesn’t complain about these any more) but now it’s missing java.lang.Object.
@@ -52,7 +49,7 @@ This seems to have worked. (yes) Soot successfully processed the two .java files
 Beware, though, a common mistake is the following:
 What went wrong? Well, you tried to use “~” because that points to your home directory, no? Well yes, but the problem is that usually “~” is expanded by the shell, but not in this case. Soot gets the raw “~” string as a command line option and currently Soot is unable to expand that string into the right string for your home directory. So always use full or relative paths in Soot’s classpath. 
 
-The second option is to use –pp:
+The second option is to use –pp:  
 Wow, that was much easier than adding this dawn classpath all the time, wasn’t it? Exactly and that’s why we added this option. -pp stands for “prepend path” and it means that Soot automatically adds the following to it’s own classpath (in that order):
 * the contents of your current CLASSPATH variable,
 * ${JAVA_HOME}/lib/rt.jar,
@@ -61,8 +58,7 @@ Wow, that was much easier than adding this dawn classpath all the time, wasn’t
 The third way (not recommended) to make Soot sort of happy is the option –allow-phantom-refs:
 So what does that do? Basically this option tells Soot: “Well, I really don’t want to give you the classes you are missing (maybe because you just don’t have those classes) but please make a best effort even without them.” Soot creates a “phantom class” for each class that it cannot resolve and tells you about it. Note that this approach is very limited and in many cases does not lead to the results you need. Only use this option if you know what you are doing.
 
-**3. Processing entire directories**
-
+**3. Processing entire directories**  
 You can also process entire directories or JAR files using Soot, using the –process-dir option:
 To process a JAR file, just use the same option but provide a path to a JAR instead of a directory. Nice, eh? Be careful, though: If you apply the very same command again to the very same folder you will run into a problem now:
 
