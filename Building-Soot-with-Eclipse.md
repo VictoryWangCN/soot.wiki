@@ -7,15 +7,15 @@ Download heros, jasmin and soot from the link mentioned below by simply integrat
 
 Go to File -> import -> team project set -> Next -> Select the .psf file which you downloaded recently from your disk -> Click Finish
 
-![step1](https://github.com/Umar-Usman-Khan/Wiki-Images/blob/master/Soot%20Images/Buildingsoot1.png)  
+![Figure 1](https://raw.github.com/Umar-Usman-Khan/Wiki-Images/master/Soot%20Images/Buildingsoot1.png) 
 
-![step2](https://github.com/Umar-Usman-Khan/Wiki-Images/blob/master/Soot%20Images/Buildingsoot2.png)  
+![Figure 2](https://raw.github.com/Umar-Usman-Khan/Wiki-Images/master/Soot%20Images/Buildingsoot2.png)
 
-![step3](https://github.com/Umar-Usman-Khan/Wiki-Images/blob/master/Soot%20Images/Buildingsoot3.png)
+![Figure 3](https://raw.github.com/Umar-Usman-Khan/Wiki-Images/master/Soot%20Images/Buildingsoot3.png)
 
 Here you are with the imported heros, jasmin and soot files.
 
-![step4](https://github.com/Umar-Usman-Khan/Wiki-Images/blob/master/Soot%20Images/Buildingsoot4.png)
+![Figure 4](https://raw.github.com/Umar-Usman-Khan/Wiki-Images/master/Soot%20Images/Buildingsoot4.png)
 
 If you are working on soot and after your successful results you want to export a team project file which will be one file including all of your projects than please follow the mentioned below steps
 
