@@ -1,3 +1,4 @@
+Contributed by Eric Bodden, [GitHub account](https://github.com/ericbodden)
 ### **Download Jar Files**
 
 The first step is to download .jar file. You can always download the latest release version of Soot from the official Soot download page. There are a bunch of different options to choose but usually you will be needing the following files:
