@@ -196,7 +196,7 @@ By default, the first class encountered with a main method is treated as the mai
 
 Use Java 1.4 Polyglot frontend instead of JastAdd, which supports Java 5 syntax. 
 
-**3. Output Options **  
+**3. Output Options**     
 -d dir, -output-dir dir    
 (default value: ./sootOutput)   
 Store output files in dir. dir may be relative to the working directory. 
@@ -322,7 +322,7 @@ When constructing CFGs which include exceptional edges, minimize the number of e
 
 -trim-cfgs is shorthand for -throw-analysis unit -omit-excepting-unit-edges -p jb.tt enabled:true. 
 
- **5. Application Mode Options**   
+ **5. Application Mode Options**     
 -i pkg, -include pkg    
 Designate classes in packages whose names begin with pkg (e.g. java.util.) as application classes which should be analyzed and output. This option allows you to selectively analyze classes in some packages that Soot normally treats as library classes.   
 You can use the include option multiple times, to designate the classes of multiple packages as application classes.   
@@ -348,14 +348,14 @@ You can specify more than one directory of potentially dynamic classes by specif
 Marks all class files belonging to the package pkg or any of its subpackages as classes which the application may load dynamically. Soot will read all classes in pkg as library classes, even if they are not referenced by any of the argument classes.   
 To specify more than one dynamic package, use the dynamic package option multiple times. 
 
-**6. Input Attribute Options **   
+**6. Input Attribute Options**     
 -keep-line-number  
 (default value: true)   
 Preserve line number tables for class files throughout the transformations. 
 
 -keep-bytecode-offset, -keep-offsetMaintain bytecode offset tables for class files throughout the transformations. 
 
-**7.  Annotation Options **  
+**7.  Annotation Options**    
 -annot-purity    
 Purity anaysis implemented by Antoine Mine and based on the paper A Combined Pointer and Purity Analysis Java Programs by Alexandru Salcianu and Martin Rinard. 
 
@@ -371,7 +371,7 @@ Enable the generation of side-effect attributes.
 -annot-fieldrwEnable the generation of field read/write attributes. 
 
 
- **8. Miscellaneous Options **  
+ **8. Miscellaneous Options**    
 -time  
 Report the time required to perform some of Soot's transformations. 
 
