@@ -17,7 +17,7 @@ We download these three files and now we are ready to give Soot a try:
 
 ### **Using Soot as Command Line**
 
-![Figure2](https://raw.github.com/Umar-Usman-Khan/all-images/master/Soot%20Images/command2.png)
+![Figure2](https://raw.github.com/Umar-Usman-Khan/all-images/master/Soot%20Images/command2.png)  
 **1. Processing single files**  
 Soot in general processes a bunch of classes. These classes can come in one of three formats:
 * Java source code, i.e. .java files,
