@@ -10,7 +10,7 @@ Go to import project and select your '.project' file and click OK.
 Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea'.  
 Note: Because we are keeping the project files in '.idea' dir, all of them will be ignored with ".idea" line in .gitignore
 
-![Figure 1](https://github.com/Umar-Usman-Khan/all-images/blob/master/Soot%20Images/intellij1.bmp)
+![fff](https://raw.github.com/Umar-Usman-Khan/all-images/master/Soot%20Images/intellij1.png)
 
 **Step 4**  
 Uncheck all projects except Soot. The unchecked projects are related to eclipse plug-in.             
