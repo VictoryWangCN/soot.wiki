@@ -1,4 +1,4 @@
-# **Download Jar Files**
+### **Download Jar Files**
 
 The first step is to download .jar file. You can always download the latest release version of Soot from the official Soot download page. There are a bunch of different options to choose but usually you will be needing the following files:
 * sootclasses-x.y.z.jar (the main Soot distribution)
@@ -14,7 +14,7 @@ http://vandyk.st.informatik.tu-darmstadt.de/abc/
 We download these three files and now we are ready to give Soot a try:
 
 
-## **Using Soot as Command Line**
+### **Using Soot as Command Line**
 
 **1. Processing single files**  
 Soot in general processes a bunch of classes. These classes can come in one of three formats:
