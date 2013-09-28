@@ -1,4 +1,4 @@
-# **How to Build and Run Soot**
+### **Integrating Soot in Eclipse**
 
 Soot is a Java byte code analysis and transformation framework. It provides a Java API for building intermediate representations (IRs), analyses and transformations; also it supports class file annotation. Recently it has been extended to further support the analysis and transformation of Dalvik/Android bytecode.
 
