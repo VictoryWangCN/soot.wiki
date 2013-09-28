@@ -6,8 +6,7 @@ The first step is to download .jar file. You can always download the latest rele
 * polyglotclasses-a.b.c.jar (the compiler front-end that Soot uses to parse .java files)
 
 To download these files please click on the link below:
-
-http://www.sable.mcgill.ca/soot/soot_download.html
+  http://www.sable.mcgill.ca/soot/soot_download.html
 
 For the really brave among you, Ondrej Lhotak provides a nightly build that is directly drawn from our Subversion repository. Usually the latest nightly build is the most stable version of Soot because tend to test code before we commit it. However, this may not always be true. For nightly build downloads please follow the link below:
 
