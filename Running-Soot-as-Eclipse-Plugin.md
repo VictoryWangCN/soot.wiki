@@ -79,10 +79,10 @@ Only this time select the SootMain Class tab and set the values as shown in the 
  
 ![Fig 9](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image15.png)
 
-**4. Developing with Soot in Eclipse**
+**4. Developing with Soot in Eclipse **
 
         
-**5. 	Soot Projects And Source Control
+**5. Soot Projects And Source Control **
 
 
 
