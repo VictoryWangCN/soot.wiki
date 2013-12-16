@@ -1,9 +1,10 @@
 **Step1:**   
-Download Eclipse
+Download Eclipse Download Eclipse IDE from following link:
+[http://www.eclipse.org/downloads/](http://www.eclipse.org/downloads/)
 
 **Step2:**  
-Download heros, jasmin and soot from the link mentioned below by simply integrating it into eclipse. This is a simple .psf file while includes all of them and you do not have to download each of them separately.  
-<a href="https://raw.github.com/Sable/soot/develop/soot.psf">https://raw.github.com/Sable/soot/develop/soot.psf</a>
+Use the link mentioned below to download a simple .psf file or use the URL in eclipse to import team project set. This integrates heros, jasmin and soot into eclipse instead of downloading each of them manually. For detailed steps please see screen shots below:  
+[https://raw.github.com/Sable/soot/develop/soot.psf](https://raw.github.com/Sable/soot/develop/soot.psf)
 
 
 Go to File -> import -> team project set -> Next -> Enter the above URL -> Click Finish
@@ -18,6 +19,6 @@ Here you are with the imported heros, jasmin and soot files.
 
 ![Figure 4](https://raw.github.com/Umar-Usman-Khan/Wiki-Images/master/Soot%20Images/Buildingsoot4.png)
 
-If you are working on soot and after your successful results you want to export a team project file which will be one file including all of your projects than please follow the mentioned below steps
+After successfully completing the aforementioned steps, you can also export a team project file that includes all of your projects by using following steps:
 
 Go to File -> Export -> select Team Project set -> Select the projects that needs to included as team project -> and click Finish. Now your team project file is ready inform of .psf.
