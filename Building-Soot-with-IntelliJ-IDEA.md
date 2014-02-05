@@ -6,18 +6,17 @@ Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
 **Step 2**  
 Go to import project and select your '.project' file and click OK.
 
-![http://farm4.staticflickr.com/3808/11407228175_c27453c502_b.jpg](http://farm4.staticflickr.com/3808/11407228175_c27453c502_b.jpg)
-
+![https://raw.github.com/mmustafa88/Sootscreenshots/master/shot1.png](https://raw.github.com/mmustafa88/Sootscreenshots/master/shot1.png)
 
 **Step 3**
 Next select the Soot directory
 
-![http://farm8.staticflickr.com/7309/11407783205_3d2e7ebf04_b.jpg](http://farm8.staticflickr.com/7309/11407783205_3d2e7ebf04_b.jpg)
+![https://raw.github.com/mmustafa88/Sootscreenshots/master/shot2.png](https://raw.github.com/mmustafa88/Sootscreenshots/master/shot2.png)
 
 **Step 4** 
 Import project from external model Eclipse 
 
-![http://farm3.staticflickr.com/2811/11407831116_b8ccd28f29_b.jpg](http://farm3.staticflickr.com/2811/11407831116_b8ccd28f29_b.jpg)
+![https://raw.github.com/mmustafa88/Sootscreenshots/master/shot3.png](https://raw.github.com/mmustafa88/Sootscreenshots/master/shot3.png)
 
 **Step 5**  
 Check the box with ‘keep project and module file in’ and ‘project format as ‘.idea'.  
