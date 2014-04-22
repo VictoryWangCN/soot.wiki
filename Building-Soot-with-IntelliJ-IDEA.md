@@ -4,7 +4,7 @@ Contributed by Konrad Jamrozik, [GitHub account](https://github.com/KJamrozik)
 Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
 
 **Step 2**  
-Go to import project and select your '.project' file and click OK.
+Go to import project and select your '.project' file and click OK. To obtain the '.project' file, clone the Soot GitHub repository.
 
 ![https://raw.github.com/mmustafa88/Sootscreenshots/master/shot1.png](https://raw.github.com/mmustafa88/Sootscreenshots/master/shot1.png)
 
