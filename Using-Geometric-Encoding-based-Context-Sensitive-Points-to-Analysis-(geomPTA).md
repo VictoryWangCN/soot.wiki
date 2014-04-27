@@ -23,13 +23,9 @@ geomPTA also updates the call graph computed by SPARK, which can be obtained by 
 SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object returned by _reachingObject_ to the type **PointsToSetInternal**, which has a _forall_ utility. Sample code is as follows:
 
 `PointsToSetInternal pts = vn.getP2Set();`
-
 `pts.forall( new P2SetVisitor() {`
-
     `public void visit(Node n) {`
-
         `// Do what you like with n, which is in the type of AllocNode`
-
 `});`
 
 ## Querying with geomPTA interface
