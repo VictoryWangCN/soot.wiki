@@ -20,15 +20,29 @@ geomPTA also updates the call graph computed by SPARK, which can be obtained by 
 
 # Querying
 ## Querying with SPARK interface
-SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object returned by _reachingObject_ to the type **PointsToSetInternal**, which has a _forall_ utility. Sample code is as follows:
+SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object returned by _reachingObject_ to the type **PointsToSetInternal**, which has a _forall_ utility. Sample code for querying points-to information for pointer **l** is as follows:
 
-`PointsToSetInternal pts = vn.getP2Set();`
+`PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObject(l)`
+
 `pts.forall( new P2SetVisitor() {`
+
     `public void visit(Node n) {`
+
         `// Do what you like with n, which is in the type of AllocNode`
+
 `});`
 
 ## Querying with geomPTA interface
-In addition to the SPARK querying system, geomPTA provides its own interface for querying context sensitive points-to information in more sophisticated usage scenarios.
+In addition to the SPARK querying interface, geomPTA provides its own interface **soot.jimple.spark.geom.geomPA.GeomQueries** for querying context sensitive points-to information in more sophisticated usage scenarios.
+
+### Is alias query
+The most common query is deciding if pointer **p** is an alias of pointer **q** _under any contexts_. **GeomQueries** provides three ways for use:
+
+`public boolean isAliasCI(Local l1, Local l2)`
+
+`public boolean isAlias(IVarAbstraction pn1, IVarAbstraction pn2)`
+
+`public boolean isAlias(Local l1, Local l2)`
+
 
 TBC......
