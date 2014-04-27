@@ -26,9 +26,9 @@ SPARK provides various formats of _reachingObject_ for querying points-to inform
 
 `pts.forall( new P2SetVisitor() {`
 
-`    public void visit(Node n) {`
+    `public void visit(Node n) {`
 
-`        // Do what you like with n, which is in the type of AllocNode`
+        `// Do what you like with n, which is in the type of AllocNode`
 
 `});`
 
