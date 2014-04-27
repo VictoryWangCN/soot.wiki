@@ -8,7 +8,7 @@ Starting geomPTA is simply by specifying the options "cg.spark enabled:true" and
 
 By default, geomPTA does not compute the context sensitive points-to information for all variables that are seen by SPARK. geomPTA artificially marks the functions in the packages with the names starting by "java.", "sun.", and etc. (For full list, please see function _isJavaLibraryClass_ in class **SootClass**) as library functions. For rest of the functions, they are called application functions, although not all are really from user's code. geomPTA first identifies the pointers in library functions that potentially impact the points-to information of pointers in application code. Only these pointers and the pointers in application code will be updated by geomPTA, and we call them core pointers. In order to soundly refine the call graph, geomPTA also marks the base pointers at virtual callsites as core pointers.
 
-When geomPTA finished, only the core pointers gain the context sensitive points-to information. The non-core pointers are still kept for context insensitive points-to information computed by SPARK. If you want to change this default behavior to computing points-to information for all pointers, please put the following code before calling _soot.Main.main_:
+When geomPTA finished, only the core pointers gain the context sensitive points-to information. The non-core pointers are still kept for context insensitive points-to information computed by SPARK. If you want to change this default behavior to computing points-to information for all pointers, please put the following code before running soot:
 
 `Parameters.seedPts = Constants.seedPts_all;`
 
@@ -20,9 +20,13 @@ geomPTA also updates the call graph computed by SPARK, which can be obtained by 
 
 # Querying
 ## Querying with SPARK interface
-SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object to the type **PointsToSetInternal**, which has a _forall_ utility.
+SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object returned by _reachingObject_ to the type **PointsToSetInternal**, which has a _forall_ utility. Sample code is as follows:
 
-TBC.....
+`PointsToSetInternal pts = vn.getP2Set();
+pts.forall( new P2SetVisitor() {
+    public void visit(Node n) {
+        // Do what you like with n, which is in the type of AllocNode
+});`
 
 ## Querying with geomPTA interface
 In addition to the SPARK querying system, geomPTA provides its own interface for querying context sensitive points-to information in more sophisticated usage scenarios.
