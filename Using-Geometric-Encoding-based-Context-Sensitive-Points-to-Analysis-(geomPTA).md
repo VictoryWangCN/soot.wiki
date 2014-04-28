@@ -22,9 +22,9 @@ SPARK provides various formats of _reachingObject_ for querying points-to inform
 
 `pts.forall( new P2SetVisitor() {`
 
-    `public void visit(Node n) {`
+    public void visit(Node n) {
 
-        `// Do what you like with n, which is in the type of AllocNode`
+        // Do what you like with n, which is in the type of AllocNode
 
 `});`
 
@@ -74,6 +74,8 @@ Of course, we can also test if two pointers can point to same object under speci
     `if (contexsByAnyCallEdge( Edge e2, Local l2, PtSensVisitor pts2 ))`
 
         `boolean ans = pts1.hasNonEmptyIntersection(pts2)`
+
+In the code, `ans == true` means the two pointers form an alias.
 
 # Conclusion and remark
 geomPTA is still under development and please always use the develop version of soot to gain newest features. Currently, geomPTA can easily analyze subjects with JDK 1.7 and be aware of Android multi-threading. For any bug or ideas, please contact me.
