@@ -36,7 +36,7 @@ In addition to the SPARK querying interface, geomPTA provides its own interface 
 1. The pointer pointer is **l**;
 2. The enclosing function of **l** is _func(l)_.
 
-# k-CFA query
+### k-CFA query
 The most common way for specifying context for a pointer is using the last K call edges to the enclosing method of the querying pointer. We provide two functions for this kind of querying:
 
 `public boolean contextsByCallChain(Edge[] callEdgeChain, Local l, PtSensVisitor visitor)`
@@ -47,17 +47,17 @@ The two functions are similar except that the first function queries variable **
 
 `PtSensVisitor visitor = new Obj_full_extractor();`
 
-### Specified any edge as part of context query
+### Any edge as part of context query
 For this query, we specify any edge **e** and use all the paths from _main_ to _func(l)_ that passes **e** as the contexts for **l**. The querying functions are:
 
 `public boolean contexsByAnyCallEdge( Edge sootEdge, Local l, PtSensVisitor visitor )`
 
 `public boolean contextsByAnyCallEdge(Edge sootEdge, Local l, SparkField field, PtSensVisitor visitor)`
 
-One application of this function is proving if a given library call could call back to application code. Sample code for this application is [here](https://github.com/richardxx/sootTester/blob/master/src/testDrivers/CallBackTester.java).
+This query is useful and special to points-to results under full context model, because we do not know how far is the given edge **e** to _func(l)_. One application of this query is proving that will a given library function call could call back to application code during its execution. Sample code for this application can be found [here](https://github.com/richardxx/sootTester/blob/master/src/testDrivers/CallBackTester.java).
 
 ### Is alias query
-The most common query is deciding if pointer **p** is an alias of pointer **q** _under any contexts_. **GeomQueries** provides three ways for use:
+The most common query is deciding if pointer **p** is an alias of pointer **q** _under any contexts_. We provide three ways for this query:
 
 `public boolean isAliasCI(Local l1, Local l2)`
 
@@ -65,5 +65,17 @@ The most common query is deciding if pointer **p** is an alias of pointer **q** 
 
 `public boolean isAlias(Local l1, Local l2)`
 
+Of course, we can also test if two pointers can point to same object under specified contexts. For this purpose, we should borrow the querying interfaces given above and use the **hasNonEmptyIntersection** function provided by the class **PtSensVisitor**. Sample code is:
 
-TBC......
+`PtSensVisitor pts1 = new Obj_full_extractor();`
+
+`PtSensVisitor pts2 = new Obj_full_extractor();`
+
+`if (contexsByAnyCallEdge( Edge e1, Local l1, PtSensVisitor pts1 ))`
+
+    `if (contexsByAnyCallEdge( Edge e2, Local l2, PtSensVisitor pts2 ))`
+
+        `boolean ans = pts1.hasNonEmptyIntersection(pts2)`
+
+# Conclusion and remark
+geomPTA is still under development and please always use the develop version of soot to gain newest features. Currently, geomPTA can easily analyze subjects with JDK 1.7 and be aware of Android multi-threading. For any bug or ideas, please contact me at: richardxx@cse.ust.hk.
