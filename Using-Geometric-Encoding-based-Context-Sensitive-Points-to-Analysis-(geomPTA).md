@@ -46,13 +46,13 @@ The two functions are similar except that the first function queries variable `l
 `PtSensVisitor visitor = new Obj_full_extractor();`
 
 ### Any edge as part of context query
-For this query, we specify any edge `e` and use all the paths from _main_ to `func(l)` that passes `e` as the contexts for `l`. The querying functions are:
+For this query, we specify any edge `e` and use all the paths from `main` to `func(l)` that pass `e` as the contexts for `l`. The functions related to this query are:
 
 `public boolean contexsByAnyCallEdge( Edge sootEdge, Local l, PtSensVisitor visitor )`
 
 `public boolean contextsByAnyCallEdge(Edge sootEdge, Local l, SparkField field, PtSensVisitor visitor)`
 
-This query is special to the full context model, because we do not know how far is the given edge `e` to `func(l)`. One application of this query is proving that will a given library function call could call back to application code during its execution? Sample code for this application can be found [here](https://github.com/richardxx/sootTester/blob/master/src/testDrivers/CallBackTester.java).
+This query is special to the full context model, because we do not know how far is the given edge `e` from `func(l)`. Therefore, it is hard to answer it with a kCFA analysis as implemented in Paddle. One application of this query is proving that will a given library function call could call back to application code? We can use this query to compute the constrained points-to information (must pass `e`) for the base pointers of all call back callsites, and test if the call back edge is possible with the constrained points-to information. Sample code for this application can be found [here](https://github.com/richardxx/sootTester/blob/master/src/testDrivers/CallBackTester.java).
 
 ### Is alias query
 The most common query is deciding if pointer `l1` is an alias of pointer `l2` **under any contexts**. We provide three functions for this query:
@@ -78,4 +78,4 @@ Of course, we can also test if two pointers can point to same object under speci
 In the code, `ans == true` means the two pointers form an alias.
 
 # Conclusion and remark
-geomPTA is still under development and please always use the develop version of soot to gain newest features. Currently, geomPTA can easily analyze subjects with JDK 1.7 and be aware of Android multi-threading. For any bug or ideas, please contact me.
+geomPTA is still under development and please always use the **develop** version of soot to gain newest features. Currently, geomPTA can easily analyze subjects with JDK 1.7 and be aware of Android multi-threading. For any bugs or ideas, please contact me.
