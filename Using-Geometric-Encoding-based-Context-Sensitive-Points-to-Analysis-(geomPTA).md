@@ -18,15 +18,15 @@ geomPTA also updates the call graph computed by SPARK, which can be obtained by 
 ## Querying with SPARK interface
 SPARK provides various formats of _reachingObject_ for querying points-to information for a given local variable, global variable, or an object field. The result is returned in **PointsToSet**, an interface that provides basic utilities for visiting the points-to result. However, it doesn't permit programmers iterating the objects contained in the set. To do this, you can always safely cast a **PointsToSet** object returned by _reachingObject_ to the type **PointsToSetInternal**, which has a _forall_ utility. Sample code for querying points-to information for pointer **l** is as follows:
 
-`PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObject(l)`
+    PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObject(l)
 
-`pts.forall( new P2SetVisitor() {`
+    pts.forall( new P2SetVisitor() {
 
-    public void visit(Node n) {
+        public void visit(Node n) {
 
-        // Do what you like with n, which is in the type of AllocNode
+            // Do what you like with n, which is in the type of AllocNode
 
-`});`
+    });
 
 ## Querying with geomPTA interface
 In addition to the SPARK querying interface, geomPTA provides its own interface **soot.jimple.spark.geom.geomPA.GeomQueries** for querying context sensitive points-to information in more sophisticated usage scenarios. In the following text, we assume:
@@ -65,15 +65,15 @@ The most common query is deciding if pointer **p** is an alias of pointer **q** 
 
 Of course, we can also test if two pointers can point to same object under specified contexts. For this purpose, we should borrow the querying interfaces given above and use the **hasNonEmptyIntersection** function provided by the class **PtSensVisitor**. Sample code is:
 
-`PtSensVisitor pts1 = new Obj_full_extractor();`
+    PtSensVisitor pts1 = new Obj_full_extractor();
 
-`PtSensVisitor pts2 = new Obj_full_extractor();`
+    PtSensVisitor pts2 = new Obj_full_extractor();
 
-`if (contexsByAnyCallEdge( Edge e1, Local l1, PtSensVisitor pts1 ))`
+    if (contexsByAnyCallEdge( Edge e1, Local l1, PtSensVisitor pts1 ))
 
-    `if (contexsByAnyCallEdge( Edge e2, Local l2, PtSensVisitor pts2 ))`
+        if (contexsByAnyCallEdge( Edge e2, Local l2, PtSensVisitor pts2 ))
 
-        `boolean ans = pts1.hasNonEmptyIntersection(pts2)`
+             boolean ans = pts1.hasNonEmptyIntersection(pts2)
 
 In the code, `ans == true` means the two pointers form an alias.
 
