@@ -30,7 +30,7 @@ SPARK provides a set of overloading functions of `reachingObject` for querying p
 
     });
 
-If you only enable SPARK, the second cast should be changed to `PAG sparkPTA = (PAG)pta`.
+If only SPARK is enabled, the cast to `geomPTA` should be changed to `PAG sparkPTA = (PAG)pta`.
 
 ## Querying with geomPTA interface
 In addition to the SPARK querying interface, geomPTA also provides its own interface `soot.jimple.spark.geom.geomPA.GeomQueries` for querying context sensitive points-to information in more sophisticated usage scenarios. In the following, we assume:
