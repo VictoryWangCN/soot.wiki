@@ -18,6 +18,8 @@ geomPTA also updates the call graph computed by SPARK, which can be obtained by 
 ## Querying with SPARK interface
 SPARK provides a set of overloading functions of `reachingObject` for querying points-to information of a given local variable, global variable, and an object field. The querying result is saved in `PointsToSet`, an interface that defines basic function for accessing the points-to result. However, it doesn't permit programmers to iterate the objects contained in the set. To do this, you can cast a `PointsToSet` object returned by `reachingObject` to the type `PointsToSetInternal`, which has a `forall` utility function that accepts a user defined visitor. Sample code for querying points-to information for pointer `l` is as follows:
 
+    PointsToAnalysis pta = Scene.v().getPointsToAnalysis();
+    GeomPointsTo geomPTA = (GeomPointsTo) pta;
     PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObject(l)
 
     pts.forall( new P2SetVisitor() {
@@ -27,6 +29,8 @@ SPARK provides a set of overloading functions of `reachingObject` for querying p
             // Do what you like with n, which is in the type of AllocNode
 
     });
+
+If you only enable SPARK, the second cast should be changed to `PAG sparkPTA = (PAG)pta'.
 
 ## Querying with geomPTA interface
 In addition to the SPARK querying interface, geomPTA also provides its own interface `soot.jimple.spark.geom.geomPA.GeomQueries` for querying context sensitive points-to information in more sophisticated usage scenarios. In the following, we assume:
