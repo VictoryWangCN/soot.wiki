@@ -1,4 +1,4 @@
-Found a mistake in Soot's web page or want to add to it? **Help us by making the appropriate change yourself!**
+Found a mistake in [Soot's webpage](https://sable.github.io/soot/) or want to add to it? **Help us by making the appropriate change yourself!**
 
 ### For registered committers
 
