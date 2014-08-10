@@ -1,4 +1,4 @@
-# Think you found a bug? Help us fix it...
+# Found a bug? Help us fix it...
 
 We are trying our best to keep Soot as free of bugs as possible, but -hey- nobody's perfect right? Did you find a problem that looks like a bug to you? Please follow these steps to help us fix it...
 
@@ -14,3 +14,6 @@ Please report the problem [in the issue tracker](https://github.com/Sable/soot/i
 * **What did you expect to happen?**
 * **What did happen instead?**
 
+## Unsure if your problem is a bug? 
+
+If you are unsure if your problem is really a bug or if you are misusing Soot, feel free to discuss the issue on the [mailing list](Getting-help).
