@@ -17,6 +17,7 @@ Please report the problem [in the issue tracker](https://github.com/Sable/soot/i
 * **What did you do?** Please give us an exact description of your command line, your version of Soot, any extensions to Soot you may have written and may be running and anything else we need to know about your environment.
 * **What did you expect to happen?**
 * **What did happen instead?**
+
 If you want to be the perfect bug reporter, consider including **a test case** that will allow us to reproduce the problem at the click of a button. Problems with test cases get fixed fastest!
 
 ## Fixing it yourself
