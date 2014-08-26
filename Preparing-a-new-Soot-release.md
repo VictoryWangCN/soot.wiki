@@ -1,6 +1,6 @@
 ## Before the release date
 
-* Email recent Soot contributors and ask them to add their changes to subversion and update the **CHANGES** and **credits** files
+* Email recent Soot contributors and ask them to add their changes to subversion and update the [CHANGES](https://github.com/Sable/soot/blob/develop/CHANGES) and [credits](https://github.com/Sable/soot/blob/develop/credits) files
 
 * Ensure that the latest versions of all dependencies are integrated and tested. Make sure that the nightly tests ran completely and correctly.
 ** run "ant veryclean-jastadd jastadd" to make sure that the Jast-Add based files are up to date
