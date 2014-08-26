@@ -1,12 +1,15 @@
-Email recent Soot contributors and ask them to add their changes to subversion and update the CHANGES file
+## Before the release date
 
-Ensure everything is checked into subversion.
+* Email recent Soot contributors and ask them to add their changes to subversion and update the **CHANGES** and **credits** files
 
-Ensure that you have the latest versions of JastAdd etc. is checked out. 
-
-run "ant veryclean-jastadd jastadd" to make sure that the Jast-Add based files are up to date
+* Ensure that the latest versions of all dependencies are integrated and tested. Make sure that the nightly tests ran completely and correctly.
+** run "ant veryclean-jastadd jastadd" to make sure that the Jast-Add based files are up to date
 check in these files if they changed (in the "generated" directory)
-Potentially do the same for the Jimple parser definition (use sablecc), and aso re-generate the options parser to make sure it's up to date.
+** potentially do the same for the Jimple parser definition (use sablecc), and aso re-generate the options parser to make sure it's up to date
+
+* Commit any outstanding issues and fixes into **develop**.
+
+
 
 Change soot.Main
 fix up dates in printed copyright statement
