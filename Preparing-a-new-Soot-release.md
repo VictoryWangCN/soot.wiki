@@ -9,6 +9,12 @@ check in these files if they changed (in the "generated" directory)
 
 * Commit any outstanding issues and fixes into **develop**.
 
+* Look into copyright headers: what do they look like now? Do they need updating.
+
+* Heros?
+
+* JAR files for dependencies?
+
 
 
 Change soot.Main
