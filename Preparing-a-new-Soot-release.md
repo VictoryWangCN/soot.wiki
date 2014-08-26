@@ -8,9 +8,10 @@
 
 * Ensure that the latest versions of all dependencies are integrated and tested. Make sure that the nightly tests ran completely and correctly.
 
-** run "ant veryclean-jastadd jastadd" to make sure that the Jast-Add based files are up to date
+ * run "ant veryclean-jastadd jastadd" to make sure that the Jast-Add based files are up to date
 check in these files if they changed (in the "generated" directory)
-** potentially do the same for the Jimple parser definition (use sablecc), and also re-generate the options parser and the singletons to make sure they are up to date **TODO BETTER DOCUMENT WHEN DONE***
+
+ * potentially do the same for the Jimple parser definition (use sablecc), and also re-generate the options parser and the singletons to make sure they are up to date **TODO BETTER DOCUMENT WHEN DONE***
 
 * Update and unify copyright headers. All files should contain license headers for LGPL. There are Eclipse Copyright Wizard Plugins which can help with this.
 
