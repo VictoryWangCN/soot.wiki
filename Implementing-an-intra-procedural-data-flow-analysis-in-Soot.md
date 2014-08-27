@@ -1,4 +1,4 @@
-### What is an intra-procedural data-flow analysis anyway?
+## 1. What is an intra-procedural data-flow analysis anyway?
 
 The [Wikipedia page](http://en.wikipedia.org/wiki/Dataflow_analysis) describes it quite alright: an intra-procedural data-flow analysis operates on a control-flow graph – called [UnitGraph](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/graph/UnitGraph.html) in Soot – for a single method. A unit graph contains statements as nodes, and there is an edge between two nodes if control can flow from the statement represented by the source node to the statement represented by the target node.
 
@@ -6,7 +6,7 @@ A data-flow analysis associates two elements with each node in the unit graph, u
 
 In the end, all you do is inspect the flow set before and after each statement. By the design of the analysis, your flow sets should tell you exactly the information you need.
 
-### Forward, backward or branched?
+## 2. Forward, backward or branched?
 
 There exist three different kind of [FlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/FlowAnalysis.html) implementations in Soot:
 
@@ -16,19 +16,44 @@ There exist three different kind of [FlowAnalysis](http://www.sable.mcgill.ca/so
 
 What direction you want to use depends entirely on your analysis problem. In the following we assume that we want to do a forward analysis.
 
-### Implementing the analysis interface
+## 3. Implementing the analysis interface
 
 To implement a forward flow analysis, we subclass [ForwardFlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/ForwardFlowAnalysis.html). A good example of what this could look like is [GuaranteedDefsAnalysis](https://svn.sable.mcgill.ca/soot/soot/releases/soot-2.3.0/src/soot/toolkits/scalar/GuaranteedDefs.java).
 Type parameters
 
 [ForwardFlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/ForwardFlowAnalysis.html) is a generic class with two type parameters:
 
-* `N`: The node type. Usually this will be [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html) but in general you are also allowed to have flow analyses over graphs that hold other kind of nodes.
-* `A`: The abstraction type. Oftentimes people use sets or maps as their abstraction but in general you can use anything you like. **Beware though, that your abstraction type must implement equals(..) and hashCode() correctly, so that Soot can determine when a fixed point has been reached!**
+* `N`: The _node_ type. Usually this will be [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html) but in general you are also allowed to have flow analyses over graphs that hold other kind of nodes.
+* `A`: The _abstraction_ type. Oftentimes people use sets or maps as their abstraction but in general you can use anything you like. **Beware though, that your abstraction type must implement equals(..) and hashCode() correctly, so that Soot can determine when a fixed point has been reached!**
 
-Constructor
+### Constructor
 
-You have to implement a constructor that at least takes a DirectedGraph<N> as an an argument (where N is your node type; see above) and passes this on to the super constructor. Also, you should call doAnalysis() at the end of your constructor, which will actually execute the flow analysis. Between the super constructor call and the call to doAnalysis() you can set up your own analysis data structures.
-newInitialFlow() and entryInitialFlow()
+You have to implement a constructor that at least takes a [DirectedGraph<N>](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/graph/DirectedGraph.html) as an an argument (where N is your node type; see above) and passes this on to the super constructor. Also, you should call `doAnalysis()` at the end of your constructor, which will actually execute the flow analysis. Between the super constructor call and the call to `doAnalysis()` you can set up your own analysis data structures.
 
-The method newInitialFlow() must return an object of your abstraction type A. This object is assigned as the initial in-set and out-set for every statement, except the in-set of the first statement (respectively an exit statement, e.g. return or throw, if you are implementing a backwards analysis) of your unit graph. The in-set of the first statement is initialized via entryInitialFlow()
+### `newInitialFlow()` and `entryInitialFlow()`
+
+The method `newInitialFlow()` must return an object of your abstraction type A. This object is assigned as the initial in-set and out-set for every statement, _except_ the in-set of the first statement (respectively an exit statement, e.g. `return` or `throw`, if you are implementing a backwards analysis) of your unit graph. The in-set of the first statement is initialized via `entryInitialFlow()`
+
+### `copy(..)`
+
+The `copy(..)` method takes two arguments of type A (your abstraction), a source and a target. It merely copies the source into the target. Note that the class A has to provide appropriate methods. In particular, A may not be immutable. You can work around this limitation by using a box or set type for A.
+
+### `merge(..)`
+
+The `merge(..)` method is used to merge flow sets at merge points of the control-flow, e.g. at the end of a branching statement (`if/then/else`). Opposed to `copy(..)` it takes three arguments, an out-set from the left-hand branch, an out-set from the right-hand branch and another set, which is going to be the newly merged in-set for the next statement after the merge point.
+
+### `flowThrough(..)`
+
+The last method one needs to implement is the method `flowThrough(..)`. This method implements your actual flow function. It takes three elements as inputs:
+
+* An in-set of type A.
+* The node that is to be processed. This is of type N, i.e. usually a [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html).
+* An out-set of type A.
+
+The content of this method again depends entirely on your analysis and abstraction.
+
+That’s it really. Again, a good example is [GuaranteedDefsAnalysis](https://svn.sable.mcgill.ca/soot/soot/releases/soot-2.3.0/src/soot/toolkits/scalar/GuaranteedDefs.java). To see all flow-analysis implementations in Soot, browse [all sub-classes of FlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/FlowAnalysis.html).
+
+## 4.Debugging your flow analysis in Eclipse
+
+It is very easy to debug your flow analysis using the Soot Eclipse plugin. First [install the plugin].
