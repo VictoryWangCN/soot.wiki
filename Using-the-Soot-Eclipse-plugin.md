@@ -21,6 +21,7 @@ So that Soot can work with it, an eclipse project should have a structure as sho
 ## Transforming files between different (intermediate) representations
 
 ![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_thumb_3.png)
+
 The eclipse plugin makes it easy to convert Java source files or bytecode files into the Jimple or Grimp intermediate representations, and even to convert back from those representations into source code or bytecode. Simply right-click on the file and select the appropriate option.
 
 You can also process an entire project. Select _Project->Soot_ …
