@@ -106,9 +106,9 @@ The second option is to use `–pp`:
 
 Wow, that was much easier than adding this dawn classpath all the time, wasn’t it? Exactly and that’s why we added this option. `–pp` stands for “prepend path” and it means that Soot automatically adds the following to it’s own classpath (in that order):
 
-* the contents of your current CLASSPATH variable,
-* ${JAVA_HOME}/lib/rt.jar, and
-* if you are in whole-program mode (i.e. the –w option is enabled; more to come) then it also adds ${JAVA_HOME}/lib/jce.jar
+* the contents of your current `CLASSPATH` variable,
+* `${JAVA_HOME}/lib/rt.jar`, and
+* if you are in whole-program mode (i.e. the `–w` option is enabled; more to come) then it also adds `${JAVA_HOME}/lib/jce.jar`
 
 The third way (not recommended) to make Soot sort of happy is the option `–allow-phantom-refs`:
 
