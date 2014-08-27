@@ -56,4 +56,44 @@ That’s it really. Again, a good example is [GuaranteedDefsAnalysis](https://sv
 
 ## 4.Debugging your flow analysis in Eclipse
 
-It is very easy to debug your flow analysis using the Soot Eclipse plugin. First [install the plugin].
+It is very easy to debug your flow analysis using the Soot Eclipse plugin. First [install the plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin).
+
+**NOTE:** The plugin is currently not working in Eclipse Luna
+
+Then, next go to _File –> New –> Example_
+
+![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image.png)
+
+Select A simple BodyTransformer and assign a project name, e.g. `MyFlowAnalysis`. Implement your subclass of ForwardFlowAnalysis (or Backward... or Branched...) as stated above. Assume that we call it `LocalMustNotAliasAnalysis` in our case. You project structure should now look like shown below.
+
+![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image_3.png)
+
+Modify `MyMain.java` so that it instantiates your analysis. In our case, the main method looks like this:
+
+    public static void main(String[] args) {
+      PackManager.v().getPack("jtp").add(
+        new Transform("jtp.myTransform", new BodyTransformer() {
+          protected void internalTransform(Body body, String phase, Map options) {
+            new LocalMustNotAliasAnalysis(new ExceptionalUnitGraph(body));
+          }
+        }));
+      soot.Main.main(args);
+    }
+
+This hooks up the analysis into the _Jimple Transformation Pack_ of Soot.
+
+Next we would like to launch your analysis within Eclipse. To do so, we need a test project which we can apply the analysis to. Create a test project with a simple class that you wish to analyze.
+
+Next, right-click on the TestClass and select _Soot –> Process Source File –> Run Soot...
+
+![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image_6.png)
+
+In the General Options select the Interactive Mode.
+
+On the tab _Soot Main Class_ enter the name of your driver class, e.g. `MyMain`, and the Eclipse project that contains this class, e.g. `MyFlowAnalysis`. Then, select _Run_.
+
+Soot will display the unit graph for the method that your are analyzing. You can step through the graph using the buttons in the upper toolbar. Along with each node, the plugin shows you the in-set and out-set. Soot determines the text that appears here by calling `toString()` on your abstraction object (type variable A).
+
+## Displaying analysis result as tags
+
+You can display the result of your analysis as tags. To do so, simply add a [Tag](http://www.sable.mcgill.ca/soot/doc/soot/tagkit/Tag.html) to any [Host](http://www.sable.mcgill.ca/soot/doc/soot/tagkit/Host.html) (e.g. a Statement). After Eclipse has executed your analysis, it will display the results stored in the tag when you hover over the tagged element with your mouse.
