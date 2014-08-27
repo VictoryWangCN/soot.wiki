@@ -51,6 +51,56 @@ We next want to use Soot to analyze (and potentially transform) the dumped class
 
 To apply Soot to avrora-small, we can use the following command: 
 
-`java -Xmx10G -cp soot-2.5.0.jar soot.Main -w -app -p cg.spark enabled -p cg refelction-log:out/refl.log -cp JAVA_HOME/lib/rt.jar:JAVA_HOME/lib/jce.jar:out -include org.apache. -include org.w3c. -main-class Harness -d sootified/avrora-small Harness`
+`java -Xmx10G -cp soot-2.5.0.jar soot.Main -w -app -p cg.spark enabled -cp JAVA_HOME/lib/rt.jar:JAVA_HOME/lib/jce.jar:out::dacapo-9.12-bach.jar -include org.apache. -include org.w3c. -main-class Harness -d sootified/avrora-small Harness`
 
-**TODO** This command is not working? Ask
+    Soot started on Wed Aug 27 17:16:14 CEST 2014
+    [Call Graph] For information on where the call graph may be incomplete, use the verbose option to the cg phase.
+    [Spark] Pointer Assignment Graph in 2.5 seconds.
+    [Spark] Type masks in 4.6 seconds.
+    [Spark] Pointer Graph simplified in 0.0 seconds.
+    [Spark] Propagation in 33.7 seconds.
+    [Spark] Solution found in 33.7 seconds.
+    Transforming org.w3c.dom.Document... 
+    Transforming org.w3c.dom.Element... 
+    Transforming org.w3c.dom.Node... 
+    ...
+    Writing to sootified/avrora/org/w3c/dom/Document.class
+    Writing to sootified/avrora/org/w3c/dom/Element.class
+    Writing to sootified/avrora/org/w3c/dom/Node.class
+    ...
+    Soot finished on Wed Aug 27 17:17:05 CEST 2014
+    Soot has run for 0 min. 50 sec.
+
+The parameters `-include org.apache. -include org.w3c.` are not really necessary for avrora but we recommend using them for DaCapo in general. The problem is that, by default, Soot does not analyze any classes residing in the following packages:
+
+* `java.`
+* `sun.`
+* `javax.`
+* `com.sun.`
+* `com.ibm.`
+* ...
+
+But some of the DaCapo benchmarks, e.g. batik consist mostly of classes in `org.apache`. Therefore we must instruct Soot explicitly to include these packages.
+
+After running Soot you will find the transformed class files on disk: 
+
+    $ ls sootified/avrora-small/
+    avrora  cck  Harness.class  org
+
+(In default mode Soot applies virtually no transformations on the given classes but we could, of course, have enabled some whole-program optimizations at this point.)
+
+Again, for your convenience we provide a [script](http://tamiflex.googlecode.com/hg/dacapo-scripts/process-all) to process all DaCapo benchmarks with Soot. (You will also need the [settings script](http://tamiflex.googlecode.com/hg/dacapo-scripts/settings).) 
+
+## 3. Running DaCapo with the transformed class files
+
+Next we use the Play-In Agent to run DaCapo with the transformed class files. First, modify the pia.properties [ConfigurationFile](https://code.google.com/p/tamiflex/wiki/ConfigurationFile) such that `inDir` points to `sootified/avrora-small`. Then issue those commands: 
+
+`java -javaagent:pia-x.y.z.jar -jar dacapo-9.12-bach.jar avrora -s small`
+
+    ===== DaCapo 9.12 avrora starting =====
+    ===== DaCapo 9.12 avrora PASSED in 5534 msec =====
+    =============================================
+    TamiFlex Play-In Agent Version 1.0
+    Replaced 1060 out of 1066 classes.
+
+The agent reports that it replaced X out of Y loaded classes by those taken from the directory. (Note that there are some classes that it may not be able to replace because, by default, Soot does not transform, nor output, classes in `java.lang.*` etc. See our comment on the `-include` flag above for details.) The agent caused the VM to load avrora's class files from `sootified/avrora-small` instead of `dacapo-9.12-bach.jar`.
