@@ -69,7 +69,7 @@ Why does Soot care about `java.lang.Object` anyway? In order to do anything mean
 
 Regarding the exception, there are three ways to resolve it:
 
-* add rt.jar to your classpath
+* add `rt.jar` to your classpath
 * add the `–pp` option, given your `CLASSPATH` variable comprises `rt.jar` or `JAVA_HOME` is set correctly
 * use the `–allow-phantom-refs` option (not recommended)
 
