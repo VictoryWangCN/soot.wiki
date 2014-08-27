@@ -54,7 +54,7 @@ The content of this method again depends entirely on your analysis and abstracti
 
 That’s it really. Again, a good example is [GuaranteedDefsAnalysis](https://svn.sable.mcgill.ca/soot/soot/releases/soot-2.3.0/src/soot/toolkits/scalar/GuaranteedDefs.java). To see all flow-analysis implementations in Soot, browse [all sub-classes of FlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/FlowAnalysis.html).
 
-## 4.Debugging your flow analysis in Eclipse
+## 4. Debugging your flow analysis in Eclipse
 
 It is very easy to debug your flow analysis using the Soot Eclipse plugin. First [install the plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin).
 
