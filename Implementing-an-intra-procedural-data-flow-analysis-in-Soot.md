@@ -15,3 +15,20 @@ There exist three different kind of [FlowAnalysis](http://www.sable.mcgill.ca/so
 * [ForwardBranchedFlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/ForwardBranchedFlowAnalysis.html) – this is essentially a forward analysis but it allows you to propagate different flow sets into different branches. For instance, if you process a statement like `if(p!=null)` then you may propagate the into “p is not null” into the “then” branch and “p is null” into the ”else” branch.
 
 What direction you want to use depends entirely on your analysis problem. In the following we assume that we want to do a forward analysis.
+
+### Implementing the analysis interface
+
+To implement a forward flow analysis, we subclass [ForwardFlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/ForwardFlowAnalysis.html). A good example of what this could look like is [GuaranteedDefsAnalysis](https://svn.sable.mcgill.ca/soot/soot/releases/soot-2.3.0/src/soot/toolkits/scalar/GuaranteedDefs.java).
+Type parameters
+
+[ForwardFlowAnalysis](http://www.sable.mcgill.ca/soot/doc/soot/toolkits/scalar/ForwardFlowAnalysis.html) is a generic class with two type parameters:
+
+* `N`: The node type. Usually this will be [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html) but in general you are also allowed to have flow analyses over graphs that hold other kind of nodes.
+* `A`: The abstraction type. Oftentimes people use sets or maps as their abstraction but in general you can use anything you like. **Beware though, that your abstraction type must implement equals(..) and hashCode() correctly, so that Soot can determine when a fixed point has been reached!**
+
+Constructor
+
+You have to implement a constructor that at least takes a DirectedGraph<N> as an an argument (where N is your node type; see above) and passes this on to the super constructor. Also, you should call doAnalysis() at the end of your constructor, which will actually execute the flow analysis. Between the super constructor call and the call to doAnalysis() you can set up your own analysis data structures.
+newInitialFlow() and entryInitialFlow()
+
+The method newInitialFlow() must return an object of your abstraction type A. This object is assigned as the initial in-set and out-set for every statement, except the in-set of the first statement (respectively an exit statement, e.g. return or throw, if you are implementing a backwards analysis) of your unit graph. The in-set of the first statement is initialized via entryInitialFlow()
