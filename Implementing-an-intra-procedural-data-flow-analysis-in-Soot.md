@@ -46,9 +46,9 @@ The `merge(..)` method is used to merge flow sets at merge points of the control
 
 The last method one needs to implement is the method `flowThrough(..)`. This method implements your actual flow function. It takes three elements as inputs:
 
-* An in-set of type A.
-* The node that is to be processed. This is of type N, i.e. usually a [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html).
-* An out-set of type A.
+* An in-set of type `A`.
+* The node that is to be processed. This is of type `N`, i.e. usually a [Unit](http://www.sable.mcgill.ca/soot/doc/soot/Unit.html).
+* An out-set of type `A`.
 
 The content of this method again depends entirely on your analysis and abstraction.
 
@@ -64,7 +64,7 @@ Then, next go to _File –> New –> Example_
 
 ![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image.png)
 
-Select A simple BodyTransformer and assign a project name, e.g. `MyFlowAnalysis`. Implement your subclass of ForwardFlowAnalysis (or Backward... or Branched...) as stated above. Assume that we call it `LocalMustNotAliasAnalysis` in our case. You project structure should now look like shown below.
+Select _A simple BodyTransformer_ and assign a project name, e.g. `MyFlowAnalysis`. Implement your subclass of `ForwardFlowAnalysis` (or Backward... or Branched...) as stated above. Assume that we call it `LocalMustNotAliasAnalysis` in our case. You project structure should now look like shown below.
 
 ![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image_3.png)
 
@@ -84,7 +84,7 @@ This hooks up the analysis into the _Jimple Transformation Pack_ of Soot.
 
 Next we would like to launch your analysis within Eclipse. To do so, we need a test project which we can apply the analysis to. Create a test project with a simple class that you wish to analyze.
 
-Next, right-click on the TestClass and select _Soot –> Process Source File –> Run Soot...
+Next, right-click on the TestClass and select _Soot –> Process Source File –> Run Soot..._
 
 ![](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/Implementinganintraproceduraldataflowana_C36C/image_6.png)
 
