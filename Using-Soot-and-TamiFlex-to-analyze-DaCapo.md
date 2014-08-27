@@ -45,7 +45,7 @@ As you can see, by default, the agent dumps its log file and class files into th
 
 For your convenience, we provide a [script](http://tamiflex.googlecode.com/hg/dacapo-scripts/dump-all) that allows you to dump class files and reflection traces for all dacapo benchmarks and all input sizes. (You will also need the [settings script](http://tamiflex.googlecode.com/hg/dacapo-scripts/settings).) Those scripts will only work with TamiFlex versions smaller than 2.0. 
 
-## 2. Running soot
+## 3. Running soot
 
 We next want to use Soot to analyze (and potentially transform) the dumped class files, constructing a call graph based on the information from the reflection trace file.
 
@@ -91,7 +91,7 @@ After running Soot you will find the transformed class files on disk:
 
 Again, for your convenience we provide a [script](http://tamiflex.googlecode.com/hg/dacapo-scripts/process-all) to process all DaCapo benchmarks with Soot. (You will also need the [settings script](http://tamiflex.googlecode.com/hg/dacapo-scripts/settings).) 
 
-## 3. Running DaCapo with the transformed class files
+## 4. Running DaCapo with the transformed class files
 
 Next we use the Play-In Agent to run DaCapo with the transformed class files. First, modify the pia.properties [ConfigurationFile](https://code.google.com/p/tamiflex/wiki/ConfigurationFile) such that `inDir` points to `sootified/avrora-small`. Then issue those commands: 
 
