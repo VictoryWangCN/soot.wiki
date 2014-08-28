@@ -51,7 +51,7 @@ We next want to use Soot to analyze (and potentially transform) the dumped class
 
 To apply Soot to avrora-small, we can use the following command: 
 
-`java -Xmx10G -cp soot-2.5.0.jar soot.Main -w -app -p cg.spark enabled -cp JAVA_HOME/lib/rt.jar:JAVA_HOME/lib/jce.jar:out::dacapo-9.12-bach.jar -include org.apache. -include org.w3c. -main-class Harness -d sootified/avrora-small Harness`
+`java -Xmx10G -cp soot-2.5.0.jar soot.Main -w -app -p cg.spark enabled -cp JAVA_HOME/lib/rt.jar:JAVA_HOME/lib/jce.jar:out:dacapo-9.12-bach.jar -include org.apache. -include org.w3c. -main-class Harness -d sootified/avrora-small Harness`
 
     Soot started on Wed Aug 27 17:16:14 CEST 2014
     [Call Graph] For information on where the call graph may be incomplete, use the verbose option to the cg phase.
