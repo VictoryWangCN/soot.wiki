@@ -36,3 +36,46 @@ Next we add a Transform to Soot:
     		}
     	}
     }));
+
+This will walk through all Units of all Bodies in the APK and on every InvokeStmt will invoke the code which I labeled with “code here”.
+
+At this place we can now insert the following:
+
+    InvokeExpr invokeExpr = stmt.getInvokeExpr();
+    if(invokeExpr.getMethod().getName().equals("onDraw")) {
+    
+    	Local tmpRef = addTmpRef(b);
+    	Local tmpString = addTmpString(b);
+    
+    	  // insert "tmpRef = java.lang.System.out;" 
+        units.insertBefore(Jimple.v().newAssignStmt( 
+                  tmpRef, Jimple.v().newStaticFieldRef( 
+                  Scene.v().getField("").makeRef())), u);
+
+        // insert "tmpLong = 'HELLO';" 
+        units.insertBefore(Jimple.v().newAssignStmt(tmpString, 
+                      StringConstant.v("HELLO")), u);
+    
+        // insert "tmpRef.println(tmpString);" 
+        SootMethod toCall = Scene.v().getSootClass("java.io.PrintStream").getMethod("void     println(java.lang.String)");                    
+        units.insertBefore(Jimple.v().newInvokeStmt(
+                      Jimple.v().newVirtualInvokeExpr(tmpRef, toCall.makeRef(), tmpString)), u);
+    
+        //check that we did not mess up the Jimple
+        b.validate();
+    }
+
+This causes Soot to insert a `System.out.println("HELLO")` just before the method invocation but only if the target of this invocation is an onDraw method.
+
+Last but not least, don’t forget to actually call Soot’s main method:
+
+    soot.Main.main(args);
+
+And that’s it! Piece of cake, isn’t it? All you now need to do is run your driver class with the following arguments:
+
+    -android-jars path/to/android-platforms -process-dir your.apk
+
+Here `path/to/android-platforms` is the path to the platform JAR files you downloaded earlier and `your.apk` is the path to the APK you with to instrument. The option `-process-dir` instructs Soot to process all classes inside this APK.
+As a result you will find a new APK with the same name inside the directory `./sootOutput`.
+
+You can download the entire code of the example here: [AndroidInstrument.java](http://www.bodden.de/wordpress/wp-content/uploads/2013/01/AndroidInstrument.java_.txt)
