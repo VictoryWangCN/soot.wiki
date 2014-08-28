@@ -1,12 +1,12 @@
 # Tutorials for soot
 
 ##Getting Started 
-* [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
 * [Packs and phases in Soot](https://github.com/Sable/soot/wiki/Packs-and-phases-in-Soot)
 * [Running Soot as Eclipse plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin)
 * [Using Soot and TamiFlex to analyze DaCapo](https://github.com/Sable/soot/wiki/Using-Soot-and-TamiFlex-to-analyze-DaCapo)
 
 ## Using soot as a command-line tool
+* [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
 
 ## Data-flow analysis with soot
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
