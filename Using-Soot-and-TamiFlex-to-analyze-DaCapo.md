@@ -4,7 +4,7 @@ To analyze DaCapo benchmarks with Soot, first download the following:
 
 * [DaCapo JAR file](http://sourceforge.net/projects/dacapobench/files/)
 * TamiFlex: [poa.jar](https://code.google.com/p/tamiflex/downloads/list), and [pia.jar](https://code.google.com/p/tamiflex/downloads/list), but only if you want to statically transform DaCapo code and then measure the runtime of this code 
-    [soot-2.5.0.jar](http://www.sable.mcgill.ca/soot/soot_download.html) (or higher) for Soot 
+* [soot-2.5.0.jar](http://www.sable.mcgill.ca/soot/soot_download.html) (or higher) for Soot 
 
 After downloading the JAR files, your setup should look roughly like follows: 
 
