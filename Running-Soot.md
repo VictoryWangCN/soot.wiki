@@ -52,7 +52,7 @@ When you use the -app option, however, then Soot also processes all classes refe
 **7. Output of .jimple or .java files**  
 Soot cannot only produce .class files, it can also produce .jimple and .java files and others. You can select the output format using the –f option. If you use –f dava to decompile to Java please make sure that the file <jre>/lib/jce.jar is on Soot’s classpath.
 
-**7. Phase options**  
+**8. Phase options**  
 Soot supports hundreds of very fine grained options that allow you to tune all the analyses and optimizations to your needs, directly from the command line.
 
 The general format of these command line options is -p PHASE OPT:VAL. To find the complete document of all phase options please click on the following link below:  
