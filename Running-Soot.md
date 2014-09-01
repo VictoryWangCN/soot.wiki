@@ -4,8 +4,7 @@ The first step is to download the Soot .jar file. You can download the latest re
 Please visit the following to download the files:
 [http://www.sable.mcgill.ca/soot/soot_download.html](http://www.sable.mcgill.ca/soot/soot_download.html)
 
-For the people who wish to have the latest features, Ondrej Lhotak provides nightly build that is drawn from our Subversion repository. Although the nightly build is well tested and stable. However, this might not always be the case.  Please use the following link to download the nightly build:
-[http://vandyk.st.informatik.tu-darmstadt.de/abc/](http://vandyk.st.informatik.tu-darmstadt.de/abc/)
+For the people who wish to have the latest features, [Secure Software Engineering Group](http://sse.ec-spride.de/) at [Technische Universität Darmstadt](http://www.tu-darmstadt.de) provides a nightly build that is directly drawn from our Github repository. Usually the latest nightly build is the most stable version of Soot because tend to test code before we commit it. However, this may not always be true. You can find the nighty builds [here](https://ssebuild.cased.de/nightly/soot/).
 
 Now we are ready to give Soot a try!
 
