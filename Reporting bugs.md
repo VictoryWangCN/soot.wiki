@@ -21,7 +21,7 @@ If you are unsure if your problem is really a bug or if you are misusing Soot, f
 Whenever you create a new issue report in our issue tracker, please make sure to **include the following information** in your report. Having all the required information saves a lot of work for us and helps providing a fix to your issue faster.
 
 * **What did you do?** Please give us an exact description of your command line, your version of Soot, any extensions to Soot you may have written and may be running and anything else we need to know about your environment.
-* **On which application (input files)** did you run Soot? Please provide a link where we can download these files, or, if this is not possible, exactly specify how we can obtain the files. If you are e.g., analyzing an app from the Google Play Store, provide a link to the concrete application page in the store.
+* **On which application (input files) did you run Soot?** Please provide a link where we can download these files, or, if this is not possible, exactly specify how we can obtain the files. If you are e.g., analyzing an app from the Google Play Store, provide a link to the concrete application page in the store.
 * **What did you expect to happen?**
 * **What did happen instead?** If you receive an exception, please provide the full exception text and stack trace.
 
