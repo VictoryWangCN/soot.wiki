@@ -152,4 +152,4 @@ Since our method now has a Baf Body, we must modify the code used to write the c
 
 The resultant class file will now contain a code attribute that encodes a table mapping bytecode offsets to values.
 
-The complete example can be found in this [file](createclass/MainWithTag.java).
+The complete example can be found in this [file](code/createclass/MainWithTag.java).
