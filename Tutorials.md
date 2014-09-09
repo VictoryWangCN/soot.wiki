@@ -21,6 +21,7 @@
 * [Fundamental Soot Objects](https://github.com/Sable/soot/wiki/Fundamental-Soot-objects)
 * [Adding attributes to class files (Basic)](https://github.com/Sable/soot/wiki/Adding-attributes-to-class-files-%28Basic%29)
 * [Adding attributes to class files (Advanced)](https://github.com/Sable/soot/wiki/Adding-attributes-to-class-files-%28Advanced%29)
+* [Adding profiling instructions to applications](https://github.com/Sable/soot/wiki/Adding-profiling-instructions-to-applications)
 
 ## Data-flow analysis with soot
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
