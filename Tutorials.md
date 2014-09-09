@@ -14,6 +14,7 @@
 * [Whole program Devirtualization Optimizations](https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
 * [Annotation Options for Array Bounds and Null Pointer Checks](https://github.com/Sable/soot/wiki/Annotation-Options-for-Array-Bounds-Checks-and-Null-Pointer-Checks)
 * [Using Side-Effect Attributes](https://github.com/Sable/soot/wiki/Using-Side-Effect-Attributes)
+* [Using Soot as a Program Optimizer](https://github.com/Sable/soot/wiki/Using-Soot-as-a-Program-Optimizer)
 
 ## Data-flow analysis with soot
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
