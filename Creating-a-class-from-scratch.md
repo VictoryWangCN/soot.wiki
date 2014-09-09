@@ -146,4 +146,4 @@ The Jimple created for the HelloWorld class is:
        }
     }
 
-A file with the whole working file of this tutorial can be found [here](code/createclass.java)
+A file with the whole working file of this tutorial can be found [here](code/createclass/Main.java)
