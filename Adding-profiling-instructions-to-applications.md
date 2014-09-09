@@ -184,4 +184,4 @@ In this tutorial, we have seen how to instrument class files in Soot. Usually, a
 
 ## More
 
-If you want to see how one can count the number of `InvokeStatic` instructions of a programm see this example [here](code/profiler/InvokeStaticInstrumenter.java)
+If you want to see how one can count the number of `InvokeStatic` instructions of a programm have a look in this example [here](code/profiler/InvokeStaticInstrumenter.java).
