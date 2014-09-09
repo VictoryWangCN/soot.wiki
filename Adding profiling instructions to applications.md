@@ -181,3 +181,7 @@ The preferred method of adding a transformation to Soot is by providing a `Main`
 ## Conclusions
 
 In this tutorial, we have seen how to instrument class files in Soot. Usually, anything we want to do can be viewed as a transformer of class files.
+
+## More
+
+If you want to see how one can count the number of `InvokeStatic` instructions of a programm see this example [here](code/profiler/InvokeStaticInstrumenter.java)
