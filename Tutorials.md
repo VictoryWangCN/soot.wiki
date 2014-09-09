@@ -17,8 +17,10 @@
 * [Using Soot as a Program Optimizer](https://github.com/Sable/soot/wiki/Using-Soot-as-a-Program-Optimizer)
 
 ## Using Soot as a compiler framework
-[Creating a Class File from Scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch)
-[Fundamental Soot Objects](https://github.com/Sable/soot/wiki/On-the-Soot-menagerie---fundamental-Soot-objects)
+* [Creating a Class File from Scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch)
+* [Fundamental Soot Objects](https://github.com/Sable/soot/wiki/On-the-Soot-menagerie---fundamental-Soot-objects)
+* [Adding attributes to class files (Basic)](https://github.com/Sable/soot/wiki/Adding-attributes-to-class-files-%28Basic%29)
+* [Adding attributes to class files (Advanced)](https://github.com/Sable/soot/wiki/Adding-attributes-to-class-files-%28Advanced%29)
 
 ## Data-flow analysis with soot
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
