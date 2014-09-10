@@ -1,6 +1,7 @@
 # Tutorials for soot
 
 ##Getting Started 
+* [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
 * [Disassembling classfiles](https://github.com/Sable/soot/wiki/Disassembling-classfiles)
 * [Packs and phases in Soot](https://github.com/Sable/soot/wiki/Packs-and-phases-in-Soot)
 * [Running Soot as Eclipse plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin)
@@ -8,7 +9,6 @@
 * [Using Soot with custom entry points](https://github.com/Sable/soot/wiki/Using-Soot-with-custom-entry-points)
 
 ## Using soot as a command-line tool
-* [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
 * [A brief overview of Shimple](https://github.com/Sable/soot/wiki/A-brief-overview-of-Shimple)
 * [Whole program Devirtualization Optimizations](https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
 * [Annotation Options for Array Bounds and Null Pointer Checks](https://github.com/Sable/soot/wiki/Annotation-Options-for-Array-Bounds-Checks-and-Null-Pointer-Checks)
