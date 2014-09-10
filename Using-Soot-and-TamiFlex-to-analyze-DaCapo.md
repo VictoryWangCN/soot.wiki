@@ -16,7 +16,7 @@ After downloading the JAR files, your setup should look roughly like follows:
 
 ## 2. Dumping classes and creating log files
 
-ext we use the Play-Out Agent to dump for each of the DaCapo benchmark configurations all class files that the JVM loads when executing this configuration and a reflection trace file that contains information about reflective calls.
+Next we use the Play-Out Agent to dump for each of the DaCapo benchmark configurations all class files that the JVM loads when executing this configuration and a reflection trace file that contains information about reflective calls.
 
 Let us first consider a single run on dacapo, on avrora-small. Normally, we run avrora simply by stating `java -jar dacapo-9.12-bach.jar avrora -s small`. To activate the Play-Out Agent, we instead use the following command: 
 
