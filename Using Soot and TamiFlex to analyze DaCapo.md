@@ -1,5 +1,8 @@
+In this tutorial we will explain how to use TamiFlex, a tool which tracks reflective calls of a Java program at runtime and then afterwards is able to transform the program such that the reflective calls are replace by normal Java calls.
+
 ## 1. Downloading the necessary components
 
+DaCapo is a benchmark suite with real world Java application. 
 To analyze DaCapo benchmarks with Soot, first download the following:
 
 * [DaCapo JAR file](http://sourceforge.net/projects/dacapobench/files/)
@@ -18,7 +21,7 @@ After downloading the JAR files, your setup should look roughly like follows:
 
 Next we use the Play-Out Agent to dump for each of the DaCapo benchmark configurations all class files that the JVM loads when executing this configuration and a reflection trace file that contains information about reflective calls.
 
-Let us first consider a single run on dacapo, on avrora-small. Normally, we run avrora simply by stating `java -jar dacapo-9.12-bach.jar avrora -s small`. To activate the Play-Out Agent, we instead use the following command: 
+Let us first consider a single run on dacapo, on avrora-small, one program of the benchmark suite. Normally, we run avrora simply by stating `java -jar dacapo-9.12-bach.jar avrora -s small`. To activate the Play-Out Agent, we instead use the following command: 
 
     java -javaagent:poa-x.y.z.jar -jar dacapo-9.12-bach.jar avrora -s small
     ===== DaCapo 9.12 avrora starting =====
@@ -43,7 +46,7 @@ As you can see, by default, the agent dumps its log file and class files into th
 
 **NOTE:** The Play-Out Agent requires additional heap space. We therefore advise you to provide the JVM with additional space using the `-Xmx` flag.
 
-For your convenience, we provide a [script](http://tamiflex.googlecode.com/hg/dacapo-scripts/dump-all) that allows you to dump class files and reflection traces for all dacapo benchmarks and all input sizes. (You will also need the [settings script](http://tamiflex.googlecode.com/hg/dacapo-scripts/settings).) Those scripts will only work with TamiFlex versions smaller than 2.0. 
+For your convenience, we provide a [script](http://tamiflex.googlecode.com/hg/dacapo-scripts/dump-all) that allows you to dump class files and reflection traces for all dacapo benchmarks and all input sizes. (You will also need the [settings script](http://tamiflex.googlecode.com/hg/dacapo-scripts/settings).) Those scripts will only work with TamiFlex versions smaller than 2.0. In this tutorial we only analysis the program avrora of the suite.
 
 ## 3. Running soot
 
