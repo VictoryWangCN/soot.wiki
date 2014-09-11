@@ -78,4 +78,4 @@ And that’s it! Piece of cake, isn’t it? All you now need to do is run your d
 Here `path/to/android-platforms` is the path to the platform JAR files you downloaded earlier and `your.apk` is the path to the APK you with to instrument. The option `-process-dir` instructs Soot to process all classes inside this APK.
 As a result you will find a new APK with the same name inside the directory `./sootOutput`.
 
-You can download the entire code of the example here: [AndroidInstrument.java](code/androidistr/AndroidInstrumenter.java_.txt)
+You can download the entire code of the example here: [AndroidInstrument.java](code/androidinstr/AndroidInstrument.java_.txt)
