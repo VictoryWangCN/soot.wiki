@@ -41,17 +41,17 @@ Select the Soot plug-in form the list. If eclipse complains that it cannot find 
 **3. Working with Soot-eclipse Plug-in:**
 Setting up a project so that Soot can work with it, an eclipse project should have a structure as shown on the right, where source files reside in source folders like “src” and class files go into a dedicated “bin” folder. Soot will automatically regard the project’s source path and class paths.
 
-![Fig 1](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image.png)
+![Fig 1](images/run_soot1.png)
 
 * Transforming files between different (intermediate) representations:
 The eclipse plug-in makes it easy to convert java source files or bytecode files into the ‘Jimple’ or ‘Grimp’ intermediate representations, and even to convert back from those representations into source code or bytecode. Simply right-click on the '.java' files and then select the appropriate option for intermediate representation of your choice as shown in the figure.
 
-![Fig 2](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_3.png)
+![Fig 2](images/run_soot2.png)
 
 * SootOutput:
 Soot places the generated files into a folder “sootOutput” in the current directory. It also shows its progress in a console view. 
 
-![Fig 3](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_5.png)
+![Fig 3](images/run_soot3.png)
 
 * Displaying the results of a data-flow analysis:
 Soot can display the results of a data-flow analysis using three different kinds of tags:
@@ -60,26 +60,26 @@ Soot can display the results of a data-flow analysis using three different kinds
 	_Link Tag_: Lets you jump from the tagged Stmt or Value to the line of another Stmt by clicking  on the source Stmt or Value
 Soot displays these tags right in line with the generated code and with the source code. For instance right-click the _Testclass_ and select Process Source File –> Run Soot…. Now select Output Options and select _Jimple_. Under Phase Options/Jimple Annotation Pack activate the Reaching Defs Tagger and click Run. If you now reopen Testclass.java then you should see something like as shown in figure. If you like, you can add all kinds of tags in your own analysis. You can add tags to anything that implements the [HOST](http://www.sable.mcgill.ca/soot/doc/soot/tagkit/Host.html) interface.
 
-![Fig 4](http://www.bodden.de/wordpress/wp-content/uploads/wlw-images/UsingtheSootEclipseplugin_B7D7/image_6.png)
+![Fig 4](images/run_soot4.png)
 
 * Extending Soot (by Example):
 Extending Soot is easy and by using the plug-in we even provide concrete examples within Eclipse. Click File -> New -> Example and select one of the examples, e.g. A simple BodyTransformer.
 
-![Fig 5](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image8.png) 
+![Fig 5](images/run_soot5.png) 
 Soot will create a new Java project to host the example. Enter all necessary information for the project.
 Eclipse will then automatically show the example file.
 
-![Fig 6](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image9.png)
+![Fig 6](images/run_soot6.png)
 Note that the file accesses types like PackManager which are part of the Soot library. How does the project get access to that library? The Soot plug-in automatically provides the build path variable SOOTCLASSES that points to soot’s library. For example projects, this variable is added automatically. If you want to extend Soot without using an example project you can just add the variable by yourself. (Right-click on your project and select BuildPath)
 
-![Fig 7](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image22.png)
+![Fig 7](images/run_soot7.png)
 Assume now that we want to apply our new BodyTransformer to the Testclass class, as before. Again, right-click on Testclass.java and select, as before:
 Soot -> Process Source File -> Run Soot
 
-![Fig 8](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image14.png)
+![Fig 8](images/run_soot8.png)
 Only this time select the SootMain Class tab and set the values as shown in the Figure. This advises the plug-in to start Soot by calling MyMain in project MyBodyTranformer. The console view will now show that the customized BodyTransformer executed.
  
-![Fig 9](http://www.bodden.de/wordpress/wp-content/uploads/2008/03/image15.png)
+![Fig 9](images/run_soot9.png)
 
 **4. Developing with Soot in Eclipse **
 
