@@ -1,4 +1,4 @@
-In this tutorial we will explain how to use TamiFlex, a tool which tracks reflective calls of a Java program at runtime and then afterwards is able to transform the program such that the reflective calls are replace by normal Java calls.
+In this tutorial we will explain how to use TamiFlex, a tool which tracks reflective calls of a Java program at runtime. With this information TamiFlex is then able to transform the original program such that the reflective calls are replace by normal Java calls.
 
 ## 1. Downloading the necessary components
 
