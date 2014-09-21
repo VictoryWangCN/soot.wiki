@@ -2,6 +2,7 @@
 
 ##Getting Started 
 * [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
+** Here we show you how to invoke Soot on the command line.
 * [Disassembling classfiles](https://github.com/Sable/soot/wiki/Disassembling-classfiles)
 * [Packs and phases in Soot](https://github.com/Sable/soot/wiki/Packs-and-phases-in-Soot)
 * [Running Soot as Eclipse plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin)
