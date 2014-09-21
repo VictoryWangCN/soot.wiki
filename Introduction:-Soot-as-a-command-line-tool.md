@@ -2,8 +2,9 @@
 
 You can always download the latest release version of Soot from the official Soot download page. There are a bunch of different options to choose from but usually you will just be needing the following:
 
-* [soot-classes-x.y.z.jar](http://www.sable.mcgill.ca/software/soot-2.5.0.jar)
+* soot-x.y.z.jar
 
+Here we are using Soot 2.5.0.
 After having downloaded the file we can give soot a try:
 
     mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main
