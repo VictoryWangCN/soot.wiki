@@ -1,8 +1,7 @@
 # Tutorials for soot
 
 ## Reference Material
-* **TODO:** Command line options
-* **TODO:** Phase options
+* [Command line options and Phase options](https://sable.github.io/soot/src/soot/options/soot_options.xml)
 * [A Survivor's Guide to Java Program Analysis with Soot](http://www.brics.dk/SootGuide/) (by Arni Einarsson and Janus Dam Nielsen)
 * **TODO:** PLDI 2013 Tutorial
 
