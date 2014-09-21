@@ -7,7 +7,7 @@ You can always download the latest release version of Soot from the official Soo
 Here we are using Soot 2.5.0.
 After having downloaded the file we can give soot a try:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main
+    $ java -cp soot-2.5.0.jar soot.Main
     
     Soot version 2.5.0
     Copyright (C) 1997-2010 Raja Vallee-Rai and others.
@@ -22,7 +22,7 @@ For the really brave among you, the [Secure Software Engineering Group](http://s
 
 Ok, so it seems to be working but what can we do with it now? Let’s have a look at the command line options:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main --help
+    $ java -cp soot-2.5.0.jar soot.Main --help
     
     General Options:
       -coffi                       Use the good old Coffi front end for parsing 
@@ -34,23 +34,23 @@ Ok, so it seems to be working but what can we do with it now? Let’s have a loo
       -v -verbose                  Verbose mode 
      ...
 
-The full list of command line options is always available [here](http://www.sable.mcgill.ca/soot/tutorial/usage/index.html) and I encourage every Soot beginner to have a look at this document.
+The full list of command line options is always available [here](https://github.com/Sable/soot/wiki/Tutorials) and we encourage every Soot beginner to have a look at this documentation.
 
-Processing single files
+## Processing single files
 
 Soot in general processes a bunch of classes. These classes can come in one of three formats:
 
-* Java source code, i.e. .java files,
-* Java bytecode, i.e. .class files, and
-* Jimple source, i.e. .jimple files.
+* Java source code, i.e., .java files,
+* Java bytecode, i.e., .class files, and
+* Jimple source, i.e., .jimple files.
 
-In case you don’t know yet, Jimple is Soot’s primary intermediate representation, a three-address code that is basically a sort of simplified version of Java that only requires around 15 different kinds of statements. You can instruct Soot to convert .java or .class files to .jimple files or the other hand around. You can even have Soot generate .jimple from .java, modify the .jimple with a normal text editor and then convert your .jimple to .class, virtually hand-optimizing your program. But we are getting off-track here…
+In case you don’t know yet, Jimple is Soot’s primary intermediate representation, a three-address code that is basically a sort of simplified version of Java that only requires around 15 different kinds of statements. You can instruct Soot to convert .java or .class files to .jimple files or the other hand around. You can even have Soot generate .jimple from .java, modify the .jimple with a normal text editor and then convert your .jimple to .class, virtually hand-optimizing your program. But we are getting off-track here...
 
 The principle way to have Soot process two classes A and B is just to add them to the command line, which makes them **application classes**:
 
-    mucuna /tmp/soot $ ls *.java
+    $ ls *.java
     A.java  B.java
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main A B
+    $ java -cp soot-2.5.0.jar soot.Main A B
     Soot started on Thu Aug 21 08:26:41 GMT-05:00 2014
     Exception in thread "main" java.lang.RuntimeException: couldn't find class: A (is your soot-class-path set properly?)
 
@@ -60,7 +60,7 @@ Whooops, what went wrong there? Well, I omitted an important detail: **Soot has 
 
 Soot has it’s own classpath and will load files only from JAR files or directories on that path. By default, this path is empty and therefore in the above example Soot does not “see” the classes A and B although they exist. So let’s just add the current directory “.”:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp . A B
+    $ java -cp soot-2.5.0.jar soot.Main -cp . A B
     Soot started on Thu Aug 21 08:32:13 GMT-05:00 2014
     Exception in thread "main" java.lang.RuntimeException: couldn't find class: java.lang.Object (is your soot-class-path set properly?)
 
@@ -76,7 +76,7 @@ Regarding the exception, there are three ways to resolve it:
 
 In the first option you add your JDK’s `rt.jar` to Soot’s classpath (not the JVM’s classpath!). This JAR file contains the class `java.lang.Object`:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp .:/home/user/ebodde/bin/sun-jdk1.6.0_05/jre/lib/rt.jar A B
+    $ java -cp soot-2.5.0.jar soot.Main -cp .:/home/user/ebodde/bin/sun-jdk1.6.0_05/jre/lib/rt.jar A B
     Soot started on Thu Aug 21 08:42:09 GMT-05:00 2014
     Transforming B...
     Transforming A...
@@ -89,7 +89,7 @@ Heureka! This seems to have worked. Soot successfully processed the two `.java` 
 
 Beware, though, a common mistake is the following:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp .:~/bin/sun-jdk1.6.0_05/jre/lib/rt.jar A B
+    $ java -cp soot-2.5.0.jar soot.Main -cp .:~/bin/sun-jdk1.6.0_05/jre/lib/rt.jar A B
     Soot started on Thu Aug 21 08:43:43 GMT-05:00 2008
     Exception in thread "main" java.lang.RuntimeException: couldn't find class: java.lang.Object (is your soot-class-path set properly?)
 
@@ -97,7 +97,7 @@ What went wrong? Well, you tried to use “~” because that points to your home
 
 The second option is to use `–pp`:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp . -pp A B  Soot started on Thu Aug 21 08:47:42 GMT-05:00 2008
+    $ java -cp soot-2.5.0.jar soot.Main -cp . -pp A B  Soot started on Thu Aug 21 08:47:42 GMT-05:00 2008
     Transforming A...
     Transforming B...
     Writing to sootOutput/A.class
@@ -113,7 +113,7 @@ Wow, that was much easier than adding this dawn classpath all the time, wasn’t
 
 The third way (not recommended) to make Soot sort of happy is the option `–allow-phantom-refs`:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -allow-phantom-refs -cp . A B
+    $ java -cp soot-2.5.0.jar soot.Main -allow-phantom-refs -cp . A B
     Soot started on Thu Aug 21 08:52:35 GMT-05:00 2008
     Warning: java.lang.Short is a phantom class!
     Warning: java.lang.Class is a phantom class!
@@ -132,7 +132,7 @@ So what does that do? Basically this option tells Soot: “Well, I really don’
 
 You can also process entire directories or JAR files using Soot, using the `–process-dir` option:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir .
+    $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir .
     Soot started on Thu Aug 21 09:01:12 GMT-05:00 2014
     Transforming A...
     Transforming B...
@@ -143,13 +143,13 @@ You can also process entire directories or JAR files using Soot, using the `–p
 
 To process a JAR file, just use the same option but provide a path to a JAR instead of a directory. Nice, eh? Be careful, though: If you apply the very same command again to the very same folder you will run into a problem now:
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir .
+    $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir .
     Soot started on Thu Aug 21 09:02:29 GMT-05:00 2008
     Exception in thread "main" java.lang.RuntimeException: Error: class A read in from a classfile in which sootOutput.A was expected.
 
 What happened? Well, as I noted earlier, Soot places the generated .class files into the folder sootOutput, which _resides_ in the current directory “.”. Therefore Soot now processed the previously generated files, at the same time complaining about the fact that a class of name “A” resides at location ./sootOutput/A and therefore should actually have the name sootOutput.A, i.e. be in the sootOutput package. **Therefore, when using the `–process-dir` option also use the `–d` option to redirect Soot’s output:**
 
-    mucuna /tmp/soot $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir . -d /tmp/sootout
+    $ java -cp soot-2.5.0.jar soot.Main -cp . -pp -process-dir . -d /tmp/sootout
     Soot started on Thu Aug 21 09:06:29 GMT-05:00 2008
     Transforming A...
     Transforming B...
@@ -175,14 +175,14 @@ So e.g. `-src-prec java` will load `A.java` in the above example.
 
 Classes that Soot actually processes are called **application classes**. This is opposed to **library classes**, which Soot does not process but only uses for type resolution. Application classes are usually those explicitly stated on the command line or those classes that reside in a directory referred to via `–process-dir`.
 
-When you use the `-app` option, however, then Soot also processes all classes referenced by these classes. It will _not_, however, process any classes in the JDK, i.e. classes in one of the `java.*` and `com.sun.*` packages. If you wish to include those too you have to use the special `–i` option, e.g. `-i java`. See [the guide](http://www.sable.mcgill.ca/soot/tutorial/usage/index.html) for this and other command line options.
+When you use the `-app` option, however, then Soot also processes all classes referenced by these classes. It will _not_, however, process any classes in the JDK, i.e. classes in one of the `java.*` and `com.sun.*` packages. If you wish to include those too you have to use the special `–i` option, e.g. `-i java`. See [the guide on command line options](https://github.com/Sable/soot/wiki/Tutorials) for this and other command line options.
 
 ## Output of `.jimple` or `.java` files
 
-Soot cannot only produce `.class` files, it can also produce `.jimple` and `.java` files and others. You can select the output format [using the `–f` option](http://www.sable.mcgill.ca/soot/tutorial/usage/index.html). If you use `–f dava` to decompile to Java please make sure that the file `<jre>/lib/jce.jar` is on Soot’s classpath.
+Soot cannot only produce `.class` files, it can also produce `.jimple` and `.java` files and others. You can select the output format [using the `–f` option](https://github.com/Sable/soot/wiki/Tutorials). If you use `–f dava` to decompile to Java please make sure that the file `<jre>/lib/jce.jar` is on Soot’s classpath.
 
 ## Phase options
 
 Soot supports hundreds of very fine grained options that allow you to tune all the analyses and optimizations to your needs, directly from the command line.
 
-The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](http://www.sable.mcgill.ca/soot/tutorial/usage/index.html). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing ana analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
+The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](https://github.com/Sable/soot/wiki/Tutorials). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing ana analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
