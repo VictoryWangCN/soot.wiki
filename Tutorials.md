@@ -4,7 +4,7 @@
 * **TODO:** Command line options
 * **TODO:** Phase options
 * [A Survivor's Guide to Java Program Analysis with Soot](http://www.brics.dk/SootGuide/) (by Arni Einarsson and Janus Dam Nielsen)
-* PLDI 2013 Tutorial
+* **TODO:** PLDI 2013 Tutorial
 
 ## Getting Started 
 * [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
