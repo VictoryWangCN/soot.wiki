@@ -73,9 +73,9 @@ Since a little more than a year, Soot has an additional pack, `db`, not shown on
 
 ## Which packs are enabled when?
 
-One other big point confusion is always which packs are enabled when. The following two documents explain all the settings in question and their defaults:
+One other big point confusion is always which packs are enabled when. The following document explains all the settings in question and their defaults.
 
-* [Soot command line](http://www.sable.mcgill.ca/soot/tutorial/usage/index.html) (watch out for the `–W` and `–O` options)
+* [Soot command line](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm) (watch out for the `–W` and `–O` options)
 `–O` will enable the packs bop, gop, jop and sop (i.e. sets e.g. `–p jop enabled:true`), `–W` enables `wjop` and `wsop`
 
-* [Soot phase options](http://www.sable.mcgill.ca/soot/tutorial/phase/index.html) (explains every single phase in every pack and its settings)
+This document now also describes every single phase in every pack and its settings.
