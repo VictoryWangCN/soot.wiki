@@ -1,5 +1,11 @@
 One frequent question that comes up on the Soot mailing list is when to run a particular analysis in Soot. Soot’s execution is divided in a set of different **packs** and each pack contains different **phases**. Therefore the question could be rephrased as _“In which pack do I have to run my analysis or transformation?”_. This tutorial tries to help you answer this question.
 
+## Phase options
+
+Soot supports hundreds of very fine grained options that allow you to tune all the analyses and optimizations to your needs, directly from the command line.
+
+The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](https://github.com/Sable/soot/wiki/Tutorials). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing an analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
+
 ## jb: Jimple Body Creation
 
 ![](images/sootphases.png)
