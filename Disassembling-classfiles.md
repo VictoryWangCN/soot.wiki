@@ -63,9 +63,7 @@ a messy assembler format. Used mainly for debugging Soot. Jasmin files end with 
 * `classfiles`
 the original Java bytecode format. A binary (non-textual) representation. The usual .class files. 
 
-## Setting up your `CLASSPATH` and generating a Jimple file
-
-Soot looks for classfiles by examining your `CLASSPATH` environment variable or by looking at the contents of the -soot-classpath command line option. 
+## Generating a Jimple file 
 
 For this tutorial we examine a simple class
     
@@ -81,48 +79,9 @@ For this tutorial we examine a simple class
 
 Simply compile the class (using javac or other compilers), and try the following command in the directory where Hello.class is located.
 
-`java soot.Main -f jimple Hello`
+`java soot.Main -cp CLASSPATH -f jimple Hello`
 
-This may or may not work. If you get the following:
-
-    Exception in thread "main" java.lang.RuntimeException: couldn't find type: java.lang.Object (is your soot-class-path set properly?)
-
-This means that a classfile is not being located. Either Soot can not find the Hello classfile, or it can not load the Java Development Kit libraries. Soot resolves classfiles by examining the directories in your `CLASSPATH` environment variable or the `-soot-classpath` command line option.
-
-**Potential problem #1:** Soot can not locate the Hello classfile. To make sure that it can find the classfile "Hello", (1) add "`.`" to your `CLASSPATH` or (2) specify "`.`" on the command line.
-
-To carry out (1) on UNIX-style systems using bash,
-
-    export CLASSPATH=$CLASSPATH:.
-
-and on Windows machines,
-
-    SET CLASSPATH=%CLASSPATH%;.
-
-and to do (2),
-
-    java soot.Main --soot-classpath . -f jimple Hello
-
-
-## Locating the rt.jar file
-
-**Potential problem #2:** Soot cannot locate the class libraries. In this case, Soot will report that the type `java.lang.Object` could not be found. 
-It is usually in a directory of the form `$root/jdk1.2.2/jre/lib` where `$root` is `/usr/local` or some similarly named directory. If you can not find it, you can attempt a find command such as:
-
-`cd /usr ; find . -name "rt.jar" -print`
-
-which may be able to locate it for you. Otherwise your best bet is to contact your system administrator.
-
-**Important note for Windows users**
-Soot will treat drive letters correctly, but under Windows the path separator must be a backslash, not a forward slash.
-
-Summing up, you must issue a command of the form:
-
-    export CLASSPATH=.:/usr/local/pkgs/jdk1.7.0/jre/lib/rt.jar
-
-or if you use the soot-classpath option which is more cumbersome:
-
-    java soot.Main -f jimple -soot-classpath .:/usr/local/pkgs/jdk1.7.0/jre/lib/rt.jar Hello
+with your CLASSPATH set correctly according to [this](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool#soots-classpath) tutorial.
 
 Once your `CLASSPATH` is set up properly, you should get:
 
