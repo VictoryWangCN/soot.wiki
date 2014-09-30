@@ -128,6 +128,9 @@ The third way (not recommended) to make Soot sort of happy is the option `–all
 
 So what does that do? Basically this option tells Soot: “Well, I really don’t want to give you the classes you are missing (maybe because you just don’t have those classes) but please make a best effort even without them.” Soot creates a “phantom class” for each class that it cannot resolve and tells you about it. Note that this approach is very limited and in many cases does not lead to the results you need. Only use this option if you know what you are doing
 
+**Important note for Windows users**
+Soot will treat drive letters correctly, but under Windows the path separator must be a backslash, not a forward slash.
+
 ## Processing entire directories
 
 You can also process entire directories or JAR files using Soot, using the `–process-dir` option:
