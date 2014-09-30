@@ -20,7 +20,7 @@
 * [Using Soot as a Program Optimizer](https://github.com/Sable/soot/wiki/Using-Soot-as-a-Program-Optimizer)
 * [Using Soot and TamiFlex to analyze DaCapo](https://github.com/Sable/soot/wiki/Using-Soot-and-TamiFlex-to-analyze-DaCapo)
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
-* TODO: Android apps
+* [Instrumenting Android Apps with Soot](https://github.com/Sable/soot/wiki/Instrumenting-Android-Apps-with-Soot)
 
 ## Using soot as a command-line tool
 * [Annotation Options for Array Bounds and Null Pointer Checks](https://github.com/Sable/soot/wiki/Annotation-Options-for-Array-Bounds-Checks-and-Null-Pointer-Checks)
