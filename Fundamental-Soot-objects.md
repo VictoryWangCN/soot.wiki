@@ -6,7 +6,7 @@ This document is meant to be read after the tutorial [Creating a class from scra
 
 In the tutorial Creating a class from scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch), the concept of a `Body` was introduced briefly. This section will describe `Body` in more detail.
 
-Recapping from the previous lesson, Soot uses a `Body` to store code for a method. There are three kinds of Body in Soot - namely, `BafBody`, `JimpleBody`,`ShimpleBody` and `GrimpBody` - one for each intermediate representation.
+Recapping from the previous lesson, Soot uses a `Body` to store code for a method. There are four kinds of Body in Soot - namely, `BafBody`, `JimpleBody`,`ShimpleBody` and `GrimpBody` - one for each intermediate representation.
 
 Also, recall that a chain is a list-like data structure providing constant-time access to chain elements, including insertion and removal.
 
