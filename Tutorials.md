@@ -15,7 +15,6 @@
 * [Introduction: Soot as a command-line tool](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
 * [Disassembling classfiles](https://github.com/Sable/soot/wiki/Disassembling-classfiles)
 * [Running Soot as Eclipse plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin)
- * For uses of Soot, see next chapter
 
 ## A few uses of Soot
 * [Using Soot as a Program Optimizer](https://github.com/Sable/soot/wiki/Using-Soot-as-a-Program-Optimizer)
