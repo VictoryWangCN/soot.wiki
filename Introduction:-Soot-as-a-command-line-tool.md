@@ -179,13 +179,3 @@ So e.g. `-src-prec java` will load `A.java` in the above example.
 Classes that Soot actually processes are called **application classes**. This is opposed to **library classes**, which Soot does not process but only uses for type resolution. Application classes are usually those explicitly stated on the command line or those classes that reside in a directory referred to via `–process-dir`.
 
 When you use the `-app` option, however, then Soot also processes all classes referenced by these classes. It will _not_, however, process any classes in the JDK, i.e. classes in one of the `java.*` and `com.sun.*` packages. If you wish to include those too you have to use the special `–i` option, e.g. `-i java`. See [the guide on command line options](https://github.com/Sable/soot/wiki/Tutorials) for this and other command line options.
-
-## Output of `.jimple` or `.java` files
-
-Soot cannot only produce `.class` files, it can also produce `.jimple` and `.java` files and others. You can select the output format [using the `–f` option](https://github.com/Sable/soot/wiki/Tutorials). If you use `–f dava` to decompile to Java please make sure that the file `<jre>/lib/jce.jar` is on Soot’s classpath.
-
-## Phase options
-
-Soot supports hundreds of very fine grained options that allow you to tune all the analyses and optimizations to your needs, directly from the command line.
-
-The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](https://github.com/Sable/soot/wiki/Tutorials). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing ana analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
