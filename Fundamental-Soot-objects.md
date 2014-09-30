@@ -1,12 +1,12 @@
 Soot has a large and complicated class hierarchy. This document will introduce the reader to some of the most important classes for developing extensions to Soot.
 
-This document is meant to be read after the tutorial [Creating a class from scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch) is understood. It builds on the knowledge gained from that example. We describe here the notions of `Body`, `Unit`, `Local`, `Value`, `UnitBox` and `ValueBox`. 
+We describe here the notions of `Body`, `Unit`, `Local`, `Value`, `UnitBox` and `ValueBox`. 
 
 ## All about `Body`s
 
-In the tutorial [Creating a class from scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch), the concept of a `Body` was introduced briefly. This section will describe `Body` in more detail.
+In the tutorial [Creating a class from scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch), the concept of a `Body` is introduced briefly. This section will describe `Body` in more detail.
 
-Recapping from the previous lesson, Soot uses a `Body` to store code for a method. There are four kinds of Body in Soot - namely, `BafBody`, `JimpleBody`,`ShimpleBody` and `GrimpBody` - one for each intermediate representation.
+Soot uses a `Body` to store code for a method. There are four kinds of Body in Soot - namely, `BafBody`, `JimpleBody`,`ShimpleBody` and `GrimpBody` - one for each intermediate representation.
 
 Also, recall that a chain is a list-like data structure providing constant-time access to chain elements, including insertion and removal.
 
