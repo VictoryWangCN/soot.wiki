@@ -6,7 +6,7 @@
 * [A Survivor's Guide to Java Program Analysis with Soot](http://www.brics.dk/SootGuide/) (by Arni Einarsson and Janus Dam Nielsen)
 * **TODO:** PLDI 2013 Tutorial
 
-## Basic notions
+## General notions
 * [Fundamental Soot Objects](https://github.com/Sable/soot/wiki/Fundamental-Soot-objects)
 * [Packs and phases in Soot](https://github.com/Sable/soot/wiki/Packs-and-phases-in-Soot)
 * [A brief overview of Shimple](https://github.com/Sable/soot/wiki/A-brief-overview-of-Shimple)
