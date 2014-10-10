@@ -4,7 +4,7 @@
 * [Command line options and Phase options](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm)
 * [Soot API](http://www.sable.mcgill.ca/soot/doc/)
 * [A Survivor's Guide to Java Program Analysis with Soot](http://www.brics.dk/SootGuide/) (by Arni Einarsson and Janus Dam Nielsen)
-* [PLDI Tutorial](http://www.sable.mcgill.ca/soot/tutorial/pldi03/tutorial.pdf) **TODO: move to GitBub**
+* [PLDI Tutorial](http://www.sable.mcgill.ca/soot/tutorial/pldi03/tutorial.pdf) **TODO: move to GitHub**
 
 ## General notions
 * [Fundamental Soot Objects](https://github.com/Sable/soot/wiki/Fundamental-Soot-objects)
