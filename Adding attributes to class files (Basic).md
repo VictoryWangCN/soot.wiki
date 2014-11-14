@@ -152,7 +152,8 @@ Since our method now has a Baf Body, we must modify the code used to write the c
 
 One last thing: We need to register `MyTagAggregator` as a new transform. If you are tagging the results of another Soot transform, this is a must in order to propagate those results to the class file. We can add `MyTagAggregator` as a transform into the pack `tag`:
 
-        PackManager.v().getPack("tag").add(new Transform("tag.mta", new MyTagAggregator()));
+        PackManager.v().getPack("tag").add(new Transform("tag.mta", 
+                                                   new MyTagAggregator()));
 
 The resultant class file will now contain a code attribute that encodes a table mapping bytecode offsets to values.
 
