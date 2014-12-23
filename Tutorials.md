@@ -22,9 +22,12 @@
 * [Implementing an intra-procedural data-flow analysis in Soot](https://github.com/Sable/soot/wiki/Implementing-an-intra-procedural-data-flow-analysis-in-Soot)
 * [Instrumenting Android Apps with Soot](https://github.com/Sable/soot/wiki/Instrumenting-Android-Apps-with-Soot)
 
-## Using soot as a command-line tool
+## Using Soot as a command-line tool
 * [Annotation Options for Array Bounds and Null Pointer Checks](https://github.com/Sable/soot/wiki/Annotation-Options-for-Array-Bounds-Checks-and-Null-Pointer-Checks)
 * [Using Side-Effect Attributes](https://github.com/Sable/soot/wiki/Using-Side-Effect-Attributes)
+
+## Using the Soot Eclipse Plugin
+* [Plugin Installation](https://github.com/Sable/soot/wiki/Eclipse-Plugin-Installation)
 
 ## Using Soot as a compiler framework
 * [Creating a Class File from Scratch](https://github.com/Sable/soot/wiki/Creating-a-class-from-scratch)
