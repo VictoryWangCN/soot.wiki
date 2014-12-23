@@ -26,7 +26,7 @@ The easiest way to install the Soot-Eclipse plugin is to download the Eclipse Pl
 
 For various reasons (such as building Soot from source), you may not want to install everything in your Eclipse plugins directory. If you are installing the Soot-Eclipse plugin by hand, you must ensure the following:
 
-* The plugin must be compiled. In the main soot directory there is a file calles <tt>ant.settings.template</tt>. Make a copy of this file, named ant.settings, and edit it to reflect the locations of your directories. This is the same settings file for all of Soot so you may have already modified it. Then you can run "ant eclipse-plugin" to compile the plugin.
+* The plugin must be compiled. In the main soot directory there is a file called <tt>ant.settings.template</tt>. Make a copy of this file, named ant.settings, and edit it to reflect the locations of your directories. This is the same settings file for all of Soot so you may have already modified it. Then you can run "ant eclipse-plugin" to compile the plugin.
 
 * The following files and directories from soot/eclipse/ca.mcgill.sable.soot must be copied or symlinked to a
 directory named ca.mcgill.sable.soot in your Eclipse plugins directory: soot-plugin.jar, plugin.xml, plugin.properties, icons. It is OK to just copy or symlink the whole ca.mcgill.sable.soot directory into the Eclipse plugins directory.
