@@ -4,7 +4,7 @@ One frequent question that comes up on the Soot mailing list is when to run a pa
 
 Soot supports hundreds of very fine grained options that allow you to tune all the analyses and optimizations to your needs, directly from the command line.
 
-The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](https://github.com/Sable/soot/wiki/Tutorials). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing an analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
+The general format of these command line options is `-p PHASE OPT:VAL`. A complete document of all phase options is available [here](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phaseOptions). For instance, let’s say that we want to preserve the names of local variables (if possible) when performing an analysis within Soot. Then we can add the command line option `-p jb use-original-names:true`. A shortcut is `-p jb use-original-names`, where the true is implicitly assumed.
 
 ## jb: Jimple Body Creation
 
@@ -16,10 +16,10 @@ The diagram above shows you the different packs that exist in Soot. First, Soot 
 
 Then Soot next applies four whole-program packs
 
-1. [`cg`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION00040000000000000000), the call graph pack,
-2. [`wjtp`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION00070000000000000000), the whole-jimple transformation pack,
-3. [`wjop`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION00080000000000000000), the whole-jimple optimization pack, and
-4. [`wjap`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION00090000000000000000), the whole-jimple annotation pack.
+1. [`cg`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_5), the call graph pack,
+2. [`wjtp`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_8), the whole-jimple transformation pack,
+3. [`wjop`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_9), the whole-jimple optimization pack, and
+4. [`wjap`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_10), the whole-jimple annotation pack.
 
 All of these packs can be changed, and in particular one can add `[SceneTransformers](http://www.sable.mcgill.ca/soot/doc/soot/SceneTransformer.html)` to these packs that conduct a whole-program analysis. A SceneTransformer accesses the program through the `[Scene](http://www.sable.mcgill.ca/soot/doc/soot/Scene.html)` in order to analyze and transform the program. This code snippet here adds a dummy transformer to the `wjtp` pack:
 
@@ -36,13 +36,13 @@ All of these packs can be changed, and in particular one can add `[SceneTransfor
 
 **Note:** Whole-program packs are not enabled by default. You have to state the `-w` option on Soot’s command line to enable them. 
 
-## Jimple packs `jtb`, `jop`, `jap`
+## Jimple packs `jtp`, `jop`, `jap`
 
 Similar to Soot’s whole-program packs, Soot then applies –again to each body– a sequence of three packs:
 
-1. [`jtp`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION000130000000000000000), the jimple transformation pack,
-2. [`jop`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION000140000000000000000), the jimple optimization pack, and
-3. [`jap`](http://www.sable.mcgill.ca/soot/tutorial/phase/phase.html#SECTION000150000000000000000), the jimple annotation pack.
+1. [`jtp`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_14), the jimple transformation pack,
+2. [`jop`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_15), the jimple optimization pack, and
+3. [`jap`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_16), the jimple annotation pack.
 
 `jtp` is empty and enabled by default. This is usually where you want to place your intra-procedural analyses.
 
@@ -50,7 +50,7 @@ Similar to Soot’s whole-program packs, Soot then applies –again to each body
 
 `jap` is the annotation pack for Jimple. Here, annotations are added to each Jimple body that let you or others or a JVM assess the results of the optimizations. By default, this pack is enabled but all default phases in the pack are disabled. Hence, if you add your own analysis to this pack it will automatically be enabled by default.
 
-The following code snippet enabled the null pointer tagger and registers a new `[BodyTransformer](http://www.sable.mcgill.ca/soot/doc/soot/BodyTransformer.html)` which prints out tags for each statement in every method:
+The following code snippet enabled the null pointer tagger and registers a new [`BodyTransformer`](https://ssebuild.cased.de/nightly/soot/javadoc/soot/BodyTransformer.html) which prints out tags for each statement in every method:
 
     public static void main(String[] args) {
       PackManager.v().getPack("jap").add(
