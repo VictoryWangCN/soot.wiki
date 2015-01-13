@@ -1,5 +1,6 @@
 # Table of Contents
 * [[Home]]
+* [Getting Help](https://github.com/Sable/soot/issues)
 * [[Tutorials]]
 * **Reference Material**
   * [Command line options and Phase options](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm)
@@ -12,6 +13,7 @@
   * [A brief overview of Shimple](https://github.com/Sable/soot/wiki/A-brief-overview-of-Shimple)
 * **Getting Started**
   * [Introduction](https://github.com/Sable/soot/wiki/Introduction:-Soot-as-a-command-line-tool)
+  * [Running Soot](https://github.com/Sable/soot/wiki/Running-Soot)
   * [Disassembling classfiles](https://github.com/Sable/soot/wiki/Disassembling-classfiles)
   * [Running Soot as Eclipse Plugin](https://github.com/Sable/soot/wiki/Running-Soot-as-Eclipse-Plugin)
 * **A Few Uses of Soot**
@@ -32,6 +34,13 @@
   * [Using Soot with custom entry points](https://github.com/Sable/soot/wiki/Using-Soot-with-custom-entry-points)
   * [Whole program Devirtualization Optimizations](https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
   * [Java's Invokedynamic](https://github.com/Sable/soot/wiki/Java%27s-Invokedynamic)
+* **Building Soot**
+  * [Building Soot with Eclipse](https://github.com/Sable/soot/wiki/Building-Soot-with-Eclipse)
+  * [Building Soot with IntelliJ IDEA](https://github.com/Sable/soot/wiki/Building-Soot-with-IntelliJ-IDEA)
+* [Contributing to Soot](https://github.com/Sable/soot/wiki/Contributing-to-Soot)
+* [Updating the Soot Web Page](https://github.com/Sable/soot/wiki/Updating-the-Soot-web-page)
+* [Reporting Bugs](https://github.com/Sable/soot/wiki/Reporting-bugs)
+* [Preparing a New Soot Release](https://github.com/Sable/soot/wiki/Preparing-a-new-Soot-release)
 
 Also check out [Soot's webpage](https://sable.github.io/soot/)
 **NOTE:** If you find any bugs in those tutorials (or other parts of Soot) please help us out by reporting them in our [issue tracker](https://github.com/Sable/soot/issues).
