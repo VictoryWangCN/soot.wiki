@@ -30,7 +30,7 @@
   * [Adding attributes to class files (Advanced)](https://github.com/Sable/soot/wiki/Adding-attributes-to-class-files-%28Advanced%29)
   * [Adding profiling instructions to applications](https://github.com/Sable/soot/wiki/Adding-profiling-instructions-to-applications)
   * [Using Soot with custom entry points](https://github.com/Sable/soot/wiki/Using-Soot-with-custom-entry-points)
-  * [Whole program Devirtualization Optimizations]https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
+  * [Whole program Devirtualization Optimizations](https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
   * [Java's Invokedynamic](https://github.com/Sable/soot/wiki/Java%27s-Invokedynamic)
 
 Also check out [Soot's webpage](https://sable.github.io/soot/)
