@@ -18,4 +18,4 @@ This page lists a number of extensions to Soot that can be helpful in different 
 
 ## JavaEE Entry Point Generator
 
-The [JavaEE Entry Point Generator](https://github.com/uni-bremen-agst/javaee-entry-point) creates entry points for Jax-WS web services and Servlets. Servlet information can be loaded from `web.xml` or from the code. Jax-WS information is always loaded from the code
+The [JavaEE Entry Point Generator](https://github.com/uni-bremen-agst/javaee-entry-point) creates entry points for Jax-WS web services and Servlets. Servlet information can be loaded from `web.xml` or from the code. Jax-WS information is always loaded from the code. Servlets' access control restrictions and filters are integrated in the entry points we generate.
