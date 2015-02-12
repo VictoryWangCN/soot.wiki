@@ -11,3 +11,11 @@ This page lists a number of extensions to Soot that can be helpful in different 
 ## TamiFlex
 
 [TamiFlex](http://tamiflex.googlecode.com/) allows you to collect information about reflective calls and incorporate them into your static analysis. Also, it can be used to incorporate offline-transformed classes into an application's class-loading process.
+
+## Soot-Scala
+
+[Soot-Scala](https://github.com/malaverdiere/soot-scala) is a Scala thin wrapper around many parts of the Soot API to make it follow Scala conventions. It includes many implicit classes that follow the [Pimp-my-library pattern](http://alvinalexander.com/scala/scala-2.10-implicit-class-example) and a few extractors to use in Scala match statements.
+
+## JavaEE Entry Point Generator
+
+The [JavaEE Entry Point Generator](https://github.com/uni-bremen-agst/javaee-entry-point) creates entry points for Jax-WS web services and Servlets. Servlet information can be loaded from `web.xml` or from the code. Jax-WS information is always loaded from the code
