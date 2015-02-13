@@ -1,4 +1,4 @@
-This page lists a number of extensions to Soot that can be helpful in different circumstances.
+This page lists a number of extensions to Soot and/or tools that are designed to be used with Soot, and which can be helpful in different circumstances.
 
 ## Heros
 
