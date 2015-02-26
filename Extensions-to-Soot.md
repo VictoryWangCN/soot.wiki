@@ -19,3 +19,7 @@ This page lists a number of extensions to Soot and/or tools that are designed to
 ## JavaEE Entry Point Generator
 
 The [JavaEE Entry Point Generator](https://github.com/uni-bremen-agst/javaee-entry-point) creates entry points for Jax-WS web services and Servlets. Servlet information can be loaded from `web.xml` or from the code. Jax-WS information is always loaded from the code. Servlets' access control restrictions and filters are integrated in the entry points we generate.
+
+## Averroes
+
+[Averroes](http://karimali.pl/research/averroes/) is a standalone tool that generates a placeholder library over-approximating the possible behaviour of the original library. The placeholder library can be constructed quickly without analyzing the whole program, and is typically in the order of 80 kB of classes (comparatively, the Java standard library is 25 MB). Any existing whole-program call graph construction framework, including Soot, can use the placeholder library as a replacement for the actual libraries to efficiently construct a sound and precise application call graph. The current version of Averroes is both context-insensitive and flow-insensitive.
