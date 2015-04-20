@@ -58,7 +58,7 @@ Soot supports hundreds of very fine grained options that allow you to tune all t
 The general format of these command line options is -p PHASE OPT:VAL. To find the complete document of all phase options please click on the following link below:  
 http://www.sable.mcgill.ca/soot/tutorial/phase/
 
-For instance, let’s say that we want to preserve the names of local variables (if possible) when performing ana analysis within Soot. Then we can add the command line option -p jb use-original-names:true. A shortcut is -p jb use-original-names, where the true is implicitly assumed.
+For instance, let’s say that we want to preserve the names of local variables (if possible) when performing an analysis within Soot. Then we can add the command line option -p jb use-original-names:true. A shortcut is -p jb use-original-names, where the true is implicitly assumed.
 
 The current full list of command-line options can be found at:
 http://www.sable.mcgill.ca/soot/tutorial/usage/index.html
