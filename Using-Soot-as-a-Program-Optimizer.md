@@ -5,7 +5,7 @@ The user should have a working installation of Soot. How to setup Soot can be fo
 
 ## Classfile Optimization
 
-Soot is able to optimize individual classfiles. Some of the transformations which can be carried out on individual classfiles include: common subexpression elimination, partial redundency elimination, copy propagation, constant propagation and folding, conditional branch folding, dead assignment elimination, unreachable code elimination, unconditional branch folding, and unused local elimination.
+Soot is able to optimize individual classfiles. Some of the transformations which can be carried out on individual classfiles include: common subexpression elimination, partial redundancy elimination, copy propagation, constant propagation and folding, conditional branch folding, dead assignment elimination, unreachable code elimination, unconditional branch folding, and unused local elimination.
 
 In order to optimize the Hello example from the previous tutorial, we issue the command:
 
@@ -26,7 +26,7 @@ Note that your classfile  may belong to some package; it may be called, for inst
 
 ## Program Optimization
 
-Soot provides the `--app` option switch to make it work on all the class files in an applicaion. When this switch is present, the user specifies the main classfile, and Soot will load all needed classes.
+Soot provides the `--app` option switch to make it work on all the class files in an application. When this switch is present, the user specifies the main classfile, and Soot will load all needed classes.
 
 Soot has a whole-program mode (activated with the `-W` option) in which allows it to carry out whole-program transformations; for instance, method inlining requires the whole program to correctly resolve virtual method calls.
 
