@@ -1,6 +1,6 @@
 ## Obtaining Soot
 
-You can always download the latest release version of Soot from the official Soot download page. There are a bunch of different options to choose from but usually you will just be needing the following:
+You can always download the latest release version of Soot from the [release page](https://github.com/Sable/soot/releases). There are a bunch of different options to choose from but usually you will just be needing the following:
 
 * soot-x.y.z.jar
 
