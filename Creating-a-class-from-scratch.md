@@ -128,7 +128,7 @@ If we wished to output jimple source instead of a `.class` file, we would use th
     writerOut.flush();
     streamOut.close();
 
-We have omitted the `JasminOuputStream`, and are calling the `printTo` method on `Printer`.
+We have omitted the `JasminOutputStream`, and are calling the `printTo` method on `Printer`.
 
 The Jimple created for the HelloWorld class is:
 
