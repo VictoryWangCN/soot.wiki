@@ -35,7 +35,7 @@ If only SPARK is enabled, the cast `GeomPointsTo geomPTA = (GeomPointsTo)pta` sh
 ## Querying with geomPTA interface
 In addition to the SPARK querying interface, geomPTA also provides its own interface `soot.jimple.spark.geom.geomPA.GeomQueries` for querying context sensitive points-to information in more sophisticated usage scenarios. In the following, we assume:
 
-1. The pointer pointer is `l`;
+1. The pointer is `l`;
 2. The enclosing function of `l` is `func(l)`.
 
 ### k-CFA query
