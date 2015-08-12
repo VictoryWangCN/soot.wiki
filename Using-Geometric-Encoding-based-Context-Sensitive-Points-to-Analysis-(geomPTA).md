@@ -49,7 +49,7 @@ The two functions are similar except that the first function queries variable `l
 
 `PtSensVisitor visitor = new Obj_full_extractor();`
 
-### Any edge as part of context query
+### Query with sketched contexts
 For this query, we specify any edge `e` and use all the paths from `main` to `func(l)` that pass `e` as the contexts for `l`. The functions related to this query are:
 
 `public boolean contexsByAnyCallEdge( Edge sootEdge, Local l, PtSensVisitor visitor )`
