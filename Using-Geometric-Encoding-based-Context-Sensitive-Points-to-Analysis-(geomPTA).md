@@ -20,13 +20,15 @@ SPARK provides a set of overloading functions of `reachingObject` for querying p
 
     PointsToAnalysis pta = Scene.v().getPointsToAnalysis();
     GeomPointsTo geomPTA = (GeomPointsTo)pta;
-    PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObject(l)
+    PointsToSetInternal pts = (PointsToSetInternal)geomPTA.reachingObjects(l)
 
     pts.forall( new P2SetVisitor() {
 
         public void visit(Node n) {
 
             // Do what you like with n, which is in the type of AllocNode
+
+        }
 
     });
 
