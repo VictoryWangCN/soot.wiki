@@ -2,7 +2,7 @@ In this tutorial we will explain how to use TamiFlex, a tool which tracks reflec
 
 ## 1. Downloading the necessary components
 
-DaCapo is a benchmark suite with real world Java application. 
+DaCapo is a benchmark suite with real world Java applications. 
 To analyze DaCapo benchmarks with Soot, first download the following:
 
 * [DaCapo JAR file](http://sourceforge.net/projects/dacapobench/files/)
