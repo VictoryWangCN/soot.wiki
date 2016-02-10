@@ -1,4 +1,4 @@
-Contributed by Konrad Jamrozik, [GitHub account](https://github.com/KJamrozik)
+Contributed by Konrad Jamrozik, [GitHub account](https://github.com/konrad-jamrozik)
 
 **Step 1**  
 Download IntelliJ IDEA from [Jetbrains](http://www.jetbrains.com/idea/download/)
