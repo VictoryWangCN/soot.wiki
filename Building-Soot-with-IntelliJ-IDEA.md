@@ -38,7 +38,7 @@ Go to view and open module settings and Dependencies tab and select your Java ve
                      
 **Step 9**  
 Download the missing jars: 
-* heros.jar and jasminclasses.jar, available from http://vandyk.st.informatik.tu-darmstadt.de/abc/           
+* heros.jar and jasminclasses.jar, available from https://ssebuild.cased.de/nightly/soot/lib/
 * ant.jar is available e.g. at http://mvnrepository.com/artifact/org.apache.ant/ant/1.9.2  
 * java_cup.jar available from Sable/jasmin repo at https://github.com/Sable/jasmin/tree/master/libs
 
