@@ -1,8 +1,8 @@
 # Tutorials for soot
 
 ## Reference Material
-* [Command line options and Phase options](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm)
-* [Javadoc] (https://ssebuild.cased.de/nightly/soot/javadoc/)
+* [Command line options and Phase options](http://soot-build.cs.uni-paderborn.de/doc/sootoptions/)
+* [Javadoc] (http://soot-build.cs.uni-paderborn.de/doc/soot/)
 * [A Survivor's Guide to Java Program Analysis with Soot](http://www.brics.dk/SootGuide/) (by Arni Einarsson and Janus Dam Nielsen)
 * [PLDI Tutorial](https://github.com/Sable/soot/raw/develop/doc/PLDI03_Tutorial.pdf)
 
