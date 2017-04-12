@@ -93,7 +93,7 @@ Beware, though, a common mistake is the following:
     Soot started on Thu Aug 21 08:43:43 GMT-05:00 2008
     Exception in thread "main" java.lang.RuntimeException: couldn't find class: java.lang.Object (is your soot-class-path set properly?)
 
-What went wrong? Well, you tried to use “~” because that points to your home directory, no? Well yes, but the problem is that usually “~” is expanded by the shell, but not in this case. Soot gets the raw “~” string as a command line option and currently Soot is unable to expand that string into the right string for your home directory. **So always use full or relative paths in Soot’s classpath.**
+What went wrong? Well, you tried to use `~` because that points to your home directory, no? Well yes, but the problem is that usually `~` is expanded by the shell, but not in this case. Soot gets the raw `~` string as a command line option and currently Soot is unable to expand that string into the right string for your home directory. **So always use full or relative paths in Soot’s classpath.**
 
 The second option is to use `–pp`:
 
