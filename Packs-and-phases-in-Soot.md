@@ -21,7 +21,7 @@ Then Soot next applies four whole-program packs
 3. [`wjop`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_9), the whole-jimple optimization pack, and
 4. [`wjap`](https://ssebuild.cased.de/nightly/soot/doc/soot_options.htm#phase_10), the whole-jimple annotation pack.
 
-All of these packs can be changed, and in particular one can add `[SceneTransformers](http://www.sable.mcgill.ca/soot/doc/soot/SceneTransformer.html)` to these packs that conduct a whole-program analysis. A SceneTransformer accesses the program through the `[Scene](http://www.sable.mcgill.ca/soot/doc/soot/Scene.html)` in order to analyze and transform the program. This code snippet here adds a dummy transformer to the `wjtp` pack:
+All of these packs can be changed, and in particular one can add [`SceneTransformer`](http://www.sable.mcgill.ca/soot/doc/soot/SceneTransformer.html)s to these packs that conduct a whole-program analysis. A SceneTransformer accesses the program through the [`Scene`](http://www.sable.mcgill.ca/soot/doc/soot/Scene.html) in order to analyze and transform the program. This code snippet here adds a dummy transformer to the `wjtp` pack:
 
     public static void main(String[] args) {
       PackManager.v().getPack("wjtp").add(
@@ -73,7 +73,7 @@ The following code snippet enabled the null pointer tagger and registers a new [
 
 As the diagram at the top shows, Soot next applied the packs `bb` and `tag` to each body. The `bb` pack converts the (optimized and tagged) Jimple bodies into Baf bodies. Baf is Soot’s stack based intermediate representation from which Soot creates bytecode. The `tag` pack last but not least aggregates certain tags. For instance, if multiple Jimple (or Baf) statements share the same line number tag then Soot will retain this tag only on the first instruction that carries this tag, to gain uniqueness.
 
-##The Dava body pack `db`
+## The Dava body pack `db`
 
 Since a little more than a year, Soot has an additional pack, `db`, not shown on the slide at the top. Its sole use is to enable or disable certain transformations when decompiling code into java using the `–f dava` command line option. It contains no actual transforms, and nothing should be added to it.
 
