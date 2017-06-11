@@ -75,7 +75,7 @@ The locals in this method are seen at the top of the method:
         java.io.PrintStream $r1, $r2;
         java.lang.Exception $r3, r4;
 
-The collection of `Local`s is stored in the `localChain` and accessible via `body.getLocals()`. Each intermediate representation may define its own implementation of `Local`; however, it must always be possible, for every `Local r0`, to call `r0.getName(), r0.getType(), r0.setName()` and `r0.setType`. Note that local variables must be typed.
+The collection of `Local`s is stored in the `localChain` and accessible via `body.getLocals()`. Each intermediate representation may define its own implementation of `Local`; however, it must always be possible, for every `Local r0`, to call `r0.getName()`, `r0.getType()`, `r0.setName()` and `r0.setType()`. Note that local variables must be typed.
 
 ## Traps
 
