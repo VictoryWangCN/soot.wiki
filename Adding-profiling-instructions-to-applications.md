@@ -87,7 +87,7 @@ We will use the `java.io.PrintStream` method, so we load it just in case.
 
 ## Add locals and statements
 
-Recall that a `BodyTransformer` operates on an existing method `Body`. In this step, `Local`s are added to the `Body`, and profiling structions are inserted while iterating over the statements of the `Body`.
+Recall that a `BodyTransformer` operates on an existing method `Body`. In this step, `Local`s are added to the `Body`, and profiling instructions are inserted while iterating over the statements of the `Body`.
 
 We first use the method's signature to check if it is a main method or not:
 
