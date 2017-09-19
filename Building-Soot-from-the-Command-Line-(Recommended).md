@@ -33,7 +33,7 @@ Rename the file `ant.settings.jenkins` to `ant.settings`.
 
 In order to (re-)build Soot's options run `ant options`.
 
-## Step 4: Build Singeltions
+## Step 4: Build Singletons
 
 In order to (re-)build Soot's singletons run `ant singletons`.
 
