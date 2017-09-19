@@ -37,6 +37,7 @@
   * [Whole program Devirtualization Optimizations](https://github.com/Sable/soot/wiki/Whole-program-Devirtualization-Optimizations)
   * [Java's Invokedynamic](https://github.com/Sable/soot/wiki/Java%27s-Invokedynamic)
 * **Building Soot**
+  * [Building Soot from the Command Line (Recommended)]https://github.com/Sable/soot/wiki/Building-Soot-from-the-Command-Line-(Recommended)
   * [Building Soot with Eclipse](https://github.com/Sable/soot/wiki/Building-Soot-with-Eclipse)
   * [Building Soot with IntelliJ IDEA](https://github.com/Sable/soot/wiki/Building-Soot-with-IntelliJ-IDEA)
 * [Contributing to Soot](https://github.com/Sable/soot/wiki/Contributing-to-Soot)
